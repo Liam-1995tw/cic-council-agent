@@ -1,0 +1,376 @@
+{
+ "data_quality": {
+  "today_utc": "2026-12-20",
+  "range_daily_last": "2026-12-19",
+  "range_daily_lag_days": 1,
+  "range_1m_files": 372,
+  "range_1m_last": "2026-10-08",
+  "cic_daily_last": "2026-12-19",
+  "engine_heartbeat_age_min": 0.1,
+  "forward_first": "2026-10-02",
+  "forward_last": "2026-10-08",
+  "forward_trades": 181
+ },
+ "forward": [
+  {
+   "strategy": "C1_risk_combo",
+   "trades": 7,
+   "wins": 2,
+   "pnl": -228.68,
+   "fees": 13.37,
+   "tp": 2,
+   "sl": 4,
+   "eod": 1
+  },
+  {
+   "strategy": "B2_range_with_halts",
+   "trades": 5,
+   "wins": 2,
+   "pnl": -59.15,
+   "fees": 2.88,
+   "tp": 2,
+   "sl": 2,
+   "eod": 1
+  },
+  {
+   "strategy": "S3opt_quantile",
+   "trades": 3,
+   "wins": 0,
+   "pnl": -34.11,
+   "fees": 2.09,
+   "tp": 0,
+   "sl": 0,
+   "eod": 3
+  },
+  {
+   "strategy": "A1_adaptive",
+   "trades": 6,
+   "wins": 2,
+   "pnl": -31.88,
+   "fees": 4.2,
+   "tp": 0,
+   "sl": 4,
+   "eod": 2
+  },
+  {
+   "strategy": "R3_support_resistance",
+   "trades": 6,
+   "wins": 2,
+   "pnl": -31.88,
+   "fees": 4.2,
+   "tp": 0,
+   "sl": 4,
+   "eod": 2
+  },
+  {
+   "strategy": "B1_approx_range",
+   "trades": 10,
+   "wins": 5,
+   "pnl": -31.47,
+   "fees": 5.5,
+   "tp": 5,
+   "sl": 4,
+   "eod": 1
+  },
+  {
+   "strategy": "S2_pivot",
+   "trades": 5,
+   "wins": 1,
+   "pnl": -29.61,
+   "fees": 3.2,
+   "tp": 1,
+   "sl": 4,
+   "eod": 0
+  },
+  {
+   "strategy": "S5opt_trend_breakout",
+   "trades": 2,
+   "wins": 0,
+   "pnl": -29.21,
+   "fees": 2.0,
+   "tp": 0,
+   "sl": 2,
+   "eod": 0
+  },
+  {
+   "strategy": "S1_atr_reversion",
+   "trades": 5,
+   "wins": 1,
+   "pnl": -27.85,
+   "fees": 3.2,
+   "tp": 1,
+   "sl": 4,
+   "eod": 0
+  },
+  {
+   "strategy": "R2_intraday_reversal",
+   "trades": 8,
+   "wins": 2,
+   "pnl": -22.96,
+   "fees": 7.7,
+   "tp": 1,
+   "sl": 6,
+   "eod": 1
+  },
+  {
+   "strategy": "S3_quantile",
+   "trades": 5,
+   "wins": 2,
+   "pnl": -18.95,
+   "fees": 3.19,
+   "tp": 1,
+   "sl": 2,
+   "eod": 2
+  },
+  {
+   "strategy": "S4opt_trend_reversion",
+   "trades": 1,
+   "wins": 0,
+   "pnl": -9.4,
+   "fees": 0.7,
+   "tp": 0,
+   "sl": 0,
+   "eod": 1
+  },
+  {
+   "strategy": "S4_trend_filtered_reversion",
+   "trades": 2,
+   "wins": 1,
+   "pnl": -6.82,
+   "fees": 1.4,
+   "tp": 0,
+   "sl": 1,
+   "eod": 1
+  },
+  {
+   "strategy": "S5_range_breakout",
+   "trades": 5,
+   "wins": 3,
+   "pnl": -6.61,
+   "fees": 4.99,
+   "tp": 0,
+   "sl": 2,
+   "eod": 3
+  },
+  {
+   "strategy": "S2opt_pivot_weekend",
+   "trades": 1,
+   "wins": 0,
+   "pnl": -4.28,
+   "fees": 0.7,
+   "tp": 0,
+   "sl": 1,
+   "eod": 0
+  },
+  {
+   "strategy": "S1opt_atr_reversion",
+   "trades": 4,
+   "wins": 1,
+   "pnl": 4.45,
+   "fees": 2.49,
+   "tp": 1,
+   "sl": 0,
+   "eod": 3
+  },
+  {
+   "strategy": "R1_range_swing",
+   "trades": 1,
+   "wins": 1,
+   "pnl": 44.36,
+   "fees": 0.39,
+   "tp": 1,
+   "sl": 0,
+   "eod": 0
+  }
+ ],
+ "backtest_full_year": [
+  {
+   "strategy": "C1_risk_combo",
+   "trades": 347,
+   "win%": 62.8,
+   "pnl": 813.9,
+   "PF": 1.21,
+   "fees": 573.0
+  },
+  {
+   "strategy": "S3opt_quantile",
+   "trades": 131,
+   "win%": 55.7,
+   "pnl": 271.9,
+   "PF": 1.41,
+   "fees": 82.7
+  },
+  {
+   "strategy": "S5opt_trend_breakout",
+   "trades": 147,
+   "win%": 46.9,
+   "pnl": 150.3,
+   "PF": 1.16,
+   "fees": 145.0
+  },
+  {
+   "strategy": "S4opt_trend_reversion",
+   "trades": 78,
+   "win%": 55.1,
+   "pnl": 149.0,
+   "PF": 1.4,
+   "fees": 54.3
+  },
+  {
+   "strategy": "B2_range_with_halts",
+   "trades": 212,
+   "win%": 72.6,
+   "pnl": 113.8,
+   "PF": 1.14,
+   "fees": 104.0
+  },
+  {
+   "strategy": "S1opt_atr_reversion",
+   "trades": 150,
+   "win%": 53.3,
+   "pnl": 56.6,
+   "PF": 1.07,
+   "fees": 98.7
+  },
+  {
+   "strategy": "R3_support_resistance",
+   "trades": 292,
+   "win%": 49.3,
+   "pnl": 46.4,
+   "PF": 1.03,
+   "fees": 175.6
+  },
+  {
+   "strategy": "B1_approx_range",
+   "trades": 638,
+   "win%": 70.4,
+   "pnl": 23.5,
+   "PF": 1.01,
+   "fees": 317.4
+  },
+  {
+   "strategy": "A1_adaptive",
+   "trades": 229,
+   "win%": 48.5,
+   "pnl": 9.9,
+   "PF": 1.01,
+   "fees": 157.7
+  },
+  {
+   "strategy": "S3_quantile",
+   "trades": 228,
+   "win%": 50.0,
+   "pnl": -107.1,
+   "PF": 0.93,
+   "fees": 149.1
+  },
+  {
+   "strategy": "S2opt_pivot_weekend",
+   "trades": 76,
+   "win%": 40.8,
+   "pnl": -127.4,
+   "PF": 0.62,
+   "fees": 46.6
+  },
+  {
+   "strategy": "S4_trend_filtered_reversion",
+   "trades": 134,
+   "win%": 41.8,
+   "pnl": -148.1,
+   "PF": 0.81,
+   "fees": 90.2
+  },
+  {
+   "strategy": "S5_range_breakout",
+   "trades": 265,
+   "win%": 41.9,
+   "pnl": -279.4,
+   "PF": 0.84,
+   "fees": 257.5
+  },
+  {
+   "strategy": "R1_range_swing",
+   "trades": 53,
+   "win%": 37.7,
+   "pnl": -400.4,
+   "PF": 0.69,
+   "fees": 44.8
+  },
+  {
+   "strategy": "S1_atr_reversion",
+   "trades": 265,
+   "win%": 41.1,
+   "pnl": -444.0,
+   "PF": 0.74,
+   "fees": 168.7
+  },
+  {
+   "strategy": "R2_intraday_reversal",
+   "trades": 436,
+   "win%": 33.9,
+   "pnl": -596.6,
+   "PF": 0.66,
+   "fees": 396.3
+  },
+  {
+   "strategy": "S2_pivot",
+   "trades": 311,
+   "win%": 44.7,
+   "pnl": -664.4,
+   "PF": 0.66,
+   "fees": 194.2
+  }
+ ],
+ "regime": {
+  "btc_close": 47059.1,
+  "ret_7d%": -1.14,
+  "ret_30d%": -24.04,
+  "vol_20d_ann%": 98.7,
+  "median_range_30d%": 5.48,
+  "er_10": 0.31,
+  "er_20": 0.36,
+  "funding_last": 4.70118641265e-05,
+  "funding_avg_7d": 3.0020639495566674e-05,
+  "cic_trigger": 81944.4,
+  "cic_dist_to_trigger%": 77.21,
+  "cic_regime": "Downtrend or sideways",
+  "monitor_ts_utc": "2026-12-20 22:29:46"
+ },
+ "cic": {
+  "open_positions": [],
+  "closed_trades": 0,
+  "realized_pnl": 0,
+  "recent_decisions": [
+   {
+    "date": "2026-12-20",
+    "regime": "Downtrend or sideways",
+    "action": "No trade (short and range variants failed validation)",
+    "er": 0.36427924662422306
+   },
+   {
+    "date": "2026-12-19",
+    "regime": "Downtrend or sideways",
+    "action": "No trade (short and range variants failed validation)",
+    "er": 0.39224903494353563
+   },
+   {
+    "date": "2026-12-18",
+    "regime": "Downtrend or sideways",
+    "action": "No trade (short and range variants failed validation)",
+    "er": 0.43837763490387976
+   },
+   {
+    "date": "2026-12-17",
+    "regime": "Downtrend or sideways",
+    "action": "No trade (short and range variants failed validation)",
+    "er": 0.4825386351492995
+   },
+   {
+    "date": "2026-12-16",
+    "regime": "Downtrend or sideways",
+    "action": "No trade (short and range variants failed validation)",
+    "er": 0.47352589361103253
+   }
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+pandas
+numpy
+pyarrow
+pyyaml
+requests
+openai>=2.0
+streamlit>=1.40
+plotly
+matplotlib
+pytest
+# optional
+# anthropic        (only if a role is assigned to Claude)
+# playwright       (only for dashboard/screenshots.py)

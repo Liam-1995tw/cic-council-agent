@@ -1,0 +1,1227 @@
+{
+  "by_provider": {
+    "claude": {
+      "calls": 819,
+      "cost_usd": 11.816771000000003,
+      "error_rate": 0.8241758241758241,
+      "errors": 675,
+      "tokens_in": 1315476,
+      "tokens_out": 366421
+    },
+    "jev": {
+      "calls": 0,
+      "cost_usd": 0.011088168000000011,
+      "error_rate": 0.0,
+      "errors": 0,
+      "tokens_in": 0,
+      "tokens_out": 0
+    },
+    "openai": {
+      "calls": 696,
+      "cost_usd": 29.349181,
+      "error_rate": 0.0,
+      "errors": 0,
+      "tokens_in": 3154517,
+      "tokens_out": 585456
+    },
+    "perplexity": {
+      "calls": 336,
+      "cost_usd": 1.2238719999999996,
+      "error_rate": 0.8422619047619048,
+      "errors": 283,
+      "tokens_in": 99842,
+      "tokens_out": 87387
+    }
+  },
+  "by_role": {
+    "attribution": {
+      "calls": 65,
+      "error_rate": 0.8769230769230769,
+      "errors": 57,
+      "provider": "claude"
+    },
+    "cio": {
+      "calls": 120,
+      "error_rate": 0.8833333333333333,
+      "errors": 106,
+      "provider": "claude"
+    },
+    "compliance": {
+      "calls": 137,
+      "error_rate": 0.8248175182481752,
+      "errors": 113,
+      "provider": [
+        "openai",
+        "perplexity"
+      ]
+    },
+    "cro": {
+      "calls": 137,
+      "error_rate": 0.8248175182481752,
+      "errors": 113,
+      "provider": "claude"
+    },
+    "data_engineer": {
+      "calls": 78,
+      "error_rate": 0.7307692307692307,
+      "errors": 57,
+      "provider": "claude"
+    },
+    "execution": {
+      "calls": 137,
+      "error_rate": 0.0,
+      "errors": 0,
+      "provider": "openai"
+    },
+    "pm": {
+      "calls": 137,
+      "error_rate": 0.0,
+      "errors": 0,
+      "provider": "openai"
+    },
+    "quant_dev": {
+      "calls": 137,
+      "error_rate": 0.8248175182481752,
+      "errors": 113,
+      "provider": "claude"
+    },
+    "research_analyst": {
+      "calls": 137,
+      "error_rate": 0.8248175182481752,
+      "errors": 113,
+      "provider": [
+        "openai",
+        "perplexity"
+      ]
+    },
+    "researcher_range": {
+      "calls": 282,
+      "error_rate": 0.0,
+      "errors": 0,
+      "provider": "openai"
+    },
+    "researcher_trend": {
+      "calls": 282,
+      "error_rate": 0.8120567375886525,
+      "errors": 229,
+      "provider": "claude"
+    },
+    "strategist": {
+      "calls": 65,
+      "error_rate": 0.8769230769230769,
+      "errors": 57,
+      "provider": [
+        "openai",
+        "perplexity"
+      ]
+    },
+    "validator": {
+      "calls": 137,
+      "error_rate": 0.0,
+      "errors": 0,
+      "provider": "openai"
+    }
+  },
+  "calendar_days_covered": 77,
+  "cost_per_done_session": {
+    "max": 6.494579196,
+    "mean": 0.6232922055636364,
+    "median": 0.369916536,
+    "min": 0.31898602200000004
+  },
+  "error_types": {
+    "claude": {
+      "authentication": 675,
+      "connection": 0,
+      "other": 0,
+      "quota": 0
+    },
+    "jev": {
+      "authentication": 0,
+      "connection": 0,
+      "other": 0,
+      "quota": 0
+    },
+    "openai": {
+      "authentication": 0,
+      "connection": 0,
+      "other": 0,
+      "quota": 0
+    },
+    "perplexity": {
+      "authentication": 283,
+      "connection": 0,
+      "other": 0,
+      "quota": 0
+    }
+  },
+  "gates": {
+    "by_action": {
+      "disable": 0.743801652892562,
+      "tune": 0.32
+    },
+    "overall": 0.6712328767123288
+  },
+  "monthly": {
+    "2026-10": {
+      "calls": 545,
+      "cost_usd": 24.156651722000003,
+      "done": 14,
+      "error_rate": 0.25321100917431194,
+      "errors": 138,
+      "sessions": 29
+    },
+    "2026-11": {
+      "calls": 781,
+      "cost_usd": 10.932161852,
+      "done": 25,
+      "error_rate": 0.6274007682458387,
+      "errors": 490,
+      "sessions": 30
+    },
+    "2026-12": {
+      "calls": 525,
+      "cost_usd": 7.312098594,
+      "done": 16,
+      "error_rate": 0.6285714285714286,
+      "errors": 330,
+      "sessions": 20
+    }
+  },
+  "openai_only_cost_per_done_session": {
+    "mean": 0.44288361818181815
+  },
+  "per_session": [
+    {
+      "adopted": 0,
+      "calls": 16,
+      "cost_usd": 1.165778872,
+      "date": "2026-10-05",
+      "error_rate": 0.0,
+      "errors": 0,
+      "id": 3,
+      "proposals": 6,
+      "rounds": 1,
+      "status": "done"
+    },
+    {
+      "adopted": 0,
+      "calls": 42,
+      "cost_usd": 2.892836336,
+      "date": "2026-10-05",
+      "error_rate": 0.0,
+      "errors": 0,
+      "id": 5,
+      "proposals": 11,
+      "rounds": 5,
+      "status": "done"
+    },
+    {
+      "adopted": 0,
+      "calls": 97,
+      "cost_usd": 6.494579196,
+      "date": "2026-10-05",
+      "error_rate": 0.0,
+      "errors": 0,
+      "id": 6,
+      "proposals": 14,
+      "rounds": 10,
+      "status": "done"
+    },
+    {
+      "adopted": 0,
+      "calls": 61,
+      "cost_usd": 4.157822852,
+      "date": "2026-10-05",
+      "error_rate": 0.0,
+      "errors": 0,
+      "id": 7,
+      "proposals": 14,
+      "rounds": 6,
+      "status": "running"
+    },
+    {
+      "adopted": 0,
+      "calls": 15,
+      "cost_usd": 0.97914406,
+      "date": "2026-10-07",
+      "error_rate": 0.0,
+      "errors": 0,
+      "id": 8,
+      "proposals": 1,
+      "rounds": 1,
+      "status": "error"
+    },
+    {
+      "adopted": 5,
+      "calls": 27,
+      "cost_usd": 1.8749495700000003,
+      "date": "2026-10-08",
+      "error_rate": 0.0,
+      "errors": 0,
+      "id": 9,
+      "proposals": 10,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 4,
+      "calls": 27,
+      "cost_usd": 1.988689848,
+      "date": "2026-10-09",
+      "error_rate": 0.0,
+      "errors": 0,
+      "id": 10,
+      "proposals": 11,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 0,
+      "calls": 1,
+      "cost_usd": 0.0018859999999999999,
+      "date": "2026-10-10",
+      "error_rate": 0.0,
+      "errors": 0,
+      "id": 11,
+      "proposals": 0,
+      "rounds": 0,
+      "status": "halted"
+    },
+    {
+      "adopted": 0,
+      "calls": 1,
+      "cost_usd": 0.001656,
+      "date": "2026-10-11",
+      "error_rate": 0.0,
+      "errors": 0,
+      "id": 12,
+      "proposals": 0,
+      "rounds": 0,
+      "status": "halted"
+    },
+    {
+      "adopted": 0,
+      "calls": 1,
+      "cost_usd": 0.0021260000000000003,
+      "date": "2026-10-12",
+      "error_rate": 0.0,
+      "errors": 0,
+      "id": 13,
+      "proposals": 0,
+      "rounds": 0,
+      "status": "halted"
+    },
+    {
+      "adopted": 0,
+      "calls": 1,
+      "cost_usd": 0.002136,
+      "date": "2026-10-13",
+      "error_rate": 0.0,
+      "errors": 0,
+      "id": 14,
+      "proposals": 0,
+      "rounds": 0,
+      "status": "halted"
+    },
+    {
+      "adopted": 0,
+      "calls": 1,
+      "cost_usd": 0.001741,
+      "date": "2026-10-14",
+      "error_rate": 0.0,
+      "errors": 0,
+      "id": 15,
+      "proposals": 0,
+      "rounds": 0,
+      "status": "halted"
+    },
+    {
+      "adopted": 0,
+      "calls": 1,
+      "cost_usd": 0.001966,
+      "date": "2026-10-15",
+      "error_rate": 0.0,
+      "errors": 0,
+      "id": 16,
+      "proposals": 0,
+      "rounds": 0,
+      "status": "halted"
+    },
+    {
+      "adopted": 0,
+      "calls": 1,
+      "cost_usd": 0.002061,
+      "date": "2026-10-16",
+      "error_rate": 0.0,
+      "errors": 0,
+      "id": 17,
+      "proposals": 0,
+      "rounds": 0,
+      "status": "halted"
+    },
+    {
+      "adopted": 0,
+      "calls": 1,
+      "cost_usd": 0.002236,
+      "date": "2026-10-17",
+      "error_rate": 0.0,
+      "errors": 0,
+      "id": 18,
+      "proposals": 0,
+      "rounds": 0,
+      "status": "halted"
+    },
+    {
+      "adopted": 0,
+      "calls": 1,
+      "cost_usd": 0.001996,
+      "date": "2026-10-18",
+      "error_rate": 0.0,
+      "errors": 0,
+      "id": 19,
+      "proposals": 0,
+      "rounds": 0,
+      "status": "halted"
+    },
+    {
+      "adopted": 2,
+      "calls": 27,
+      "cost_usd": 1.7205906,
+      "date": "2026-10-19",
+      "error_rate": 0.0,
+      "errors": 0,
+      "id": 20,
+      "proposals": 8,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 0,
+      "calls": 1,
+      "cost_usd": 0.002151,
+      "date": "2026-10-20",
+      "error_rate": 0.0,
+      "errors": 0,
+      "id": 21,
+      "proposals": 0,
+      "rounds": 0,
+      "status": "halted"
+    },
+    {
+      "adopted": 0,
+      "calls": 1,
+      "cost_usd": 0.001916,
+      "date": "2026-10-21",
+      "error_rate": 0.0,
+      "errors": 0,
+      "id": 22,
+      "proposals": 0,
+      "rounds": 0,
+      "status": "halted"
+    },
+    {
+      "adopted": 0,
+      "calls": 1,
+      "cost_usd": 0.001866,
+      "date": "2026-10-22",
+      "error_rate": 0.0,
+      "errors": 0,
+      "id": 23,
+      "proposals": 0,
+      "rounds": 0,
+      "status": "halted"
+    },
+    {
+      "adopted": 0,
+      "calls": 1,
+      "cost_usd": 0.001931,
+      "date": "2026-10-23",
+      "error_rate": 0.0,
+      "errors": 0,
+      "id": 24,
+      "proposals": 0,
+      "rounds": 0,
+      "status": "halted"
+    },
+    {
+      "adopted": 2,
+      "calls": 29,
+      "cost_usd": 0.380569904,
+      "date": "2026-10-25",
+      "error_rate": 0.6206896551724138,
+      "errors": 18,
+      "id": 25,
+      "proposals": 3,
+      "rounds": 3,
+      "status": "done"
+    },
+    {
+      "adopted": 3,
+      "calls": 27,
+      "cost_usd": 0.352434536,
+      "date": "2026-10-25",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 26,
+      "proposals": 4,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 3,
+      "calls": 27,
+      "cost_usd": 0.32263302200000005,
+      "date": "2026-10-26",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 27,
+      "proposals": 3,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 1,
+      "calls": 27,
+      "cost_usd": 0.331471366,
+      "date": "2026-10-27",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 28,
+      "proposals": 3,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 1,
+      "calls": 27,
+      "cost_usd": 0.341276744,
+      "date": "2026-10-28",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 29,
+      "proposals": 3,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 1,
+      "calls": 29,
+      "cost_usd": 0.39388474399999995,
+      "date": "2026-10-29",
+      "error_rate": 0.6206896551724138,
+      "errors": 18,
+      "id": 30,
+      "proposals": 3,
+      "rounds": 3,
+      "status": "done"
+    },
+    {
+      "adopted": 3,
+      "calls": 27,
+      "cost_usd": 0.366063536,
+      "date": "2026-10-30",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 31,
+      "proposals": 4,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 3,
+      "calls": 27,
+      "cost_usd": 0.368258536,
+      "date": "2026-10-31",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 32,
+      "proposals": 4,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 2,
+      "calls": 27,
+      "cost_usd": 0.37618999799999997,
+      "date": "2026-11-01",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 33,
+      "proposals": 4,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 4,
+      "calls": 27,
+      "cost_usd": 0.39229412599999997,
+      "date": "2026-11-02",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 34,
+      "proposals": 5,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 4,
+      "calls": 27,
+      "cost_usd": 0.42729650599999996,
+      "date": "2026-11-03",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 35,
+      "proposals": 6,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 3,
+      "calls": 27,
+      "cost_usd": 0.36852853599999996,
+      "date": "2026-11-04",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 36,
+      "proposals": 4,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 4,
+      "calls": 27,
+      "cost_usd": 0.394806126,
+      "date": "2026-11-05",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 37,
+      "proposals": 5,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 3,
+      "calls": 27,
+      "cost_usd": 0.37390253599999995,
+      "date": "2026-11-06",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 38,
+      "proposals": 4,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 1,
+      "calls": 27,
+      "cost_usd": 0.341888366,
+      "date": "2026-11-07",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 39,
+      "proposals": 3,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 3,
+      "calls": 27,
+      "cost_usd": 0.365450536,
+      "date": "2026-11-08",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 40,
+      "proposals": 4,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 3,
+      "calls": 27,
+      "cost_usd": 0.36572253599999993,
+      "date": "2026-11-09",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 41,
+      "proposals": 4,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 0,
+      "calls": 0,
+      "cost_usd": 0.0,
+      "date": "2026-11-10",
+      "error_rate": 0.0,
+      "errors": 0,
+      "id": 42,
+      "proposals": 0,
+      "rounds": 0,
+      "status": "running"
+    },
+    {
+      "adopted": 4,
+      "calls": 27,
+      "cost_usd": 0.40585412599999987,
+      "date": "2026-11-11",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 43,
+      "proposals": 5,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 4,
+      "calls": 27,
+      "cost_usd": 0.398208126,
+      "date": "2026-11-12",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 44,
+      "proposals": 5,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 1,
+      "calls": 27,
+      "cost_usd": 0.331442366,
+      "date": "2026-11-13",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 45,
+      "proposals": 3,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 3,
+      "calls": 27,
+      "cost_usd": 0.369916536,
+      "date": "2026-11-14",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 46,
+      "proposals": 4,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 3,
+      "calls": 27,
+      "cost_usd": 0.35988253600000003,
+      "date": "2026-11-15",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 47,
+      "proposals": 4,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 1,
+      "calls": 27,
+      "cost_usd": 0.33870783599999993,
+      "date": "2026-11-16",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 48,
+      "proposals": 3,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 1,
+      "calls": 27,
+      "cost_usd": 0.3409223659999999,
+      "date": "2026-11-17",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 49,
+      "proposals": 3,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 2,
+      "calls": 27,
+      "cost_usd": 0.38280899799999996,
+      "date": "2026-11-18",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 50,
+      "proposals": 4,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 3,
+      "calls": 27,
+      "cost_usd": 0.31898602200000004,
+      "date": "2026-11-19",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 51,
+      "proposals": 3,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 3,
+      "calls": 27,
+      "cost_usd": 0.364379536,
+      "date": "2026-11-20",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 52,
+      "proposals": 4,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 1,
+      "calls": 27,
+      "cost_usd": 0.345747366,
+      "date": "2026-11-21",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 53,
+      "proposals": 3,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 4,
+      "calls": 27,
+      "cost_usd": 0.39013712599999995,
+      "date": "2026-11-22",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 54,
+      "proposals": 5,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 1,
+      "calls": 26,
+      "cost_usd": 0.369152272,
+      "date": "2026-11-23",
+      "error_rate": 0.6153846153846154,
+      "errors": 16,
+      "id": 55,
+      "proposals": 2,
+      "rounds": 2,
+      "status": "error"
+    },
+    {
+      "adopted": 3,
+      "calls": 29,
+      "cost_usd": 0.41756553599999996,
+      "date": "2026-11-24",
+      "error_rate": 0.6206896551724138,
+      "errors": 18,
+      "id": 56,
+      "proposals": 4,
+      "rounds": 3,
+      "status": "done"
+    },
+    {
+      "adopted": 4,
+      "calls": 26,
+      "cost_usd": 0.428686126,
+      "date": "2026-11-25",
+      "error_rate": 0.6153846153846154,
+      "errors": 16,
+      "id": 57,
+      "proposals": 5,
+      "rounds": 2,
+      "status": "error"
+    },
+    {
+      "adopted": 4,
+      "calls": 27,
+      "cost_usd": 0.3999971259999999,
+      "date": "2026-11-26",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 58,
+      "proposals": 5,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 4,
+      "calls": 27,
+      "cost_usd": 0.428906506,
+      "date": "2026-11-27",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 59,
+      "proposals": 6,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 3,
+      "calls": 27,
+      "cost_usd": 0.36431253599999996,
+      "date": "2026-11-28",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 60,
+      "proposals": 4,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 1,
+      "calls": 26,
+      "cost_usd": 0.37064227199999994,
+      "date": "2026-11-29",
+      "error_rate": 0.6153846153846154,
+      "errors": 16,
+      "id": 61,
+      "proposals": 2,
+      "rounds": 2,
+      "status": "error"
+    },
+    {
+      "adopted": 1,
+      "calls": 26,
+      "cost_usd": 0.39982727199999996,
+      "date": "2026-11-30",
+      "error_rate": 0.6153846153846154,
+      "errors": 16,
+      "id": 62,
+      "proposals": 2,
+      "rounds": 2,
+      "status": "error"
+    },
+    {
+      "adopted": 5,
+      "calls": 27,
+      "cost_usd": 0.428253506,
+      "date": "2026-12-01",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 63,
+      "proposals": 6,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 3,
+      "calls": 27,
+      "cost_usd": 0.36607453600000006,
+      "date": "2026-12-02",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 64,
+      "proposals": 4,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 3,
+      "calls": 27,
+      "cost_usd": 0.37272353599999997,
+      "date": "2026-12-03",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 65,
+      "proposals": 4,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 2,
+      "calls": 27,
+      "cost_usd": 0.37657099800000005,
+      "date": "2026-12-04",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 66,
+      "proposals": 4,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 1,
+      "calls": 27,
+      "cost_usd": 0.334282366,
+      "date": "2026-12-05",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 67,
+      "proposals": 3,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 3,
+      "calls": 27,
+      "cost_usd": 0.32266002200000005,
+      "date": "2026-12-06",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 68,
+      "proposals": 3,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 1,
+      "calls": 27,
+      "cost_usd": 0.34115436599999993,
+      "date": "2026-12-07",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 69,
+      "proposals": 3,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 1,
+      "calls": 15,
+      "cost_usd": 0.17303575799999998,
+      "date": "2026-12-08",
+      "error_rate": 0.6666666666666666,
+      "errors": 10,
+      "id": 70,
+      "proposals": 1,
+      "rounds": 1,
+      "status": "error"
+    },
+    {
+      "adopted": 3,
+      "calls": 27,
+      "cost_usd": 0.36391853600000007,
+      "date": "2026-12-09",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 71,
+      "proposals": 4,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 2,
+      "calls": 27,
+      "cost_usd": 0.37634899800000005,
+      "date": "2026-12-10",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 72,
+      "proposals": 4,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 1,
+      "calls": 26,
+      "cost_usd": 0.408897852,
+      "date": "2026-12-11",
+      "error_rate": 0.6153846153846154,
+      "errors": 16,
+      "id": 73,
+      "proposals": 2,
+      "rounds": 2,
+      "status": "error"
+    },
+    {
+      "adopted": 3,
+      "calls": 27,
+      "cost_usd": 0.363802536,
+      "date": "2026-12-12",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 74,
+      "proposals": 4,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 3,
+      "calls": 27,
+      "cost_usd": 0.36817353599999997,
+      "date": "2026-12-13",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 75,
+      "proposals": 4,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 4,
+      "calls": 26,
+      "cost_usd": 0.433462126,
+      "date": "2026-12-14",
+      "error_rate": 0.6153846153846154,
+      "errors": 16,
+      "id": 76,
+      "proposals": 5,
+      "rounds": 2,
+      "status": "error"
+    },
+    {
+      "adopted": 1,
+      "calls": 26,
+      "cost_usd": 0.37350227199999997,
+      "date": "2026-12-15",
+      "error_rate": 0.6153846153846154,
+      "errors": 16,
+      "id": 77,
+      "proposals": 2,
+      "rounds": 2,
+      "status": "error"
+    },
+    {
+      "adopted": 3,
+      "calls": 27,
+      "cost_usd": 0.358882536,
+      "date": "2026-12-16",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 78,
+      "proposals": 4,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 3,
+      "calls": 27,
+      "cost_usd": 0.37070053599999997,
+      "date": "2026-12-17",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 79,
+      "proposals": 4,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 3,
+      "calls": 27,
+      "cost_usd": 0.380966536,
+      "date": "2026-12-18",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 80,
+      "proposals": 4,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 3,
+      "calls": 27,
+      "cost_usd": 0.3659115360000001,
+      "date": "2026-12-19",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 81,
+      "proposals": 4,
+      "rounds": 2,
+      "status": "done"
+    },
+    {
+      "adopted": 4,
+      "calls": 27,
+      "cost_usd": 0.43277650600000006,
+      "date": "2026-12-20",
+      "error_rate": 0.6296296296296297,
+      "errors": 17,
+      "id": 82,
+      "proposals": 6,
+      "rounds": 2,
+      "status": "done"
+    }
+  ],
+  "period": {
+    "first": "2026-10-05",
+    "last": "2026-12-20"
+  },
+  "proposals": {
+    "by_decision": {
+      "adopt": 158,
+      "redebate": 12,
+      "reject": 122
+    },
+    "by_system_action": {
+      "range": {
+        "disable": 242,
+        "tune": 16
+      },
+      "trend": {
+        "tune": 34
+      }
+    },
+    "by_system_action_decision": {
+      "range": {
+        "disable": {
+          "adopt": 158,
+          "redebate": 12,
+          "reject": 72
+        },
+        "tune": {
+          "reject": 16
+        }
+      },
+      "trend": {
+        "tune": {
+          "reject": 34
+        }
+      }
+    },
+    "total": 292
+  },
+  "reviews": {
+    "compliance": {
+      "failed_call_pass": 217,
+      "no_reply_pass": 0,
+      "reviews": 292,
+      "veto_rate": 0.1541095890410959,
+      "vetoes": 45
+    },
+    "cro": {
+      "failed_call_pass": 217,
+      "no_reply_pass": 0,
+      "reviews": 292,
+      "veto_rate": 0.030821917808219176,
+      "vetoes": 9
+    },
+    "execution": {
+      "failed_call_pass": 0,
+      "no_reply_pass": 0,
+      "reviews": 292,
+      "veto_rate": 0.18835616438356165,
+      "vetoes": 55
+    },
+    "validator": {
+      "failed_call_pass": 0,
+      "no_reply_pass": 0,
+      "reviews": 292,
+      "veto_rate": 0.4143835616438356,
+      "vetoes": 121
+    }
+  },
+  "sessions": {
+    "by_status": {
+      "done": 55,
+      "error": 9,
+      "halted": 13,
+      "running": 2
+    },
+    "total": 79
+  },
+  "total_calls": 1851,
+  "total_cost_usd": 42.40091216800002,
+  "total_errors": 958,
+  "total_tokens_in": 4569835,
+  "total_tokens_out": 1039264,
+  "unreviewed_adoptions": 147
+}

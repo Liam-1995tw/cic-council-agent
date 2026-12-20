@@ -1,0 +1,2391 @@
+{
+ "splits": {
+  "trend": {
+   "train": [
+    "2020-01-01",
+    "2023-12-31"
+   ],
+   "valid": [
+    "2024-01-01",
+    "2025-09-30"
+   ],
+   "holdout": [
+    "2025-10-01",
+    "2099-01-01"
+   ]
+  },
+  "range": {
+   "train": [
+    "2025-10-02",
+    "2026-06-01"
+   ],
+   "valid": [
+    "2026-06-02",
+    "2026-08-01"
+   ],
+   "holdout": [
+    "2026-08-02",
+    "2026-10-01"
+   ]
+  }
+ },
+ "models": {
+  "flagship": "gpt-6-astra",
+  "light": "gpt-6-luna"
+ },
+ "pricing_usd_per_million_tokens": {
+  "gpt-6-astra": {
+   "input": 5.0,
+   "output": 30.0
+  },
+  "gpt-6-luna": {
+   "input": 1.0,
+   "output": 6.0
+  },
+  "claude-opus-5-5": {
+   "input": 4.0,
+   "output": 20.0
+  },
+  "claude-sonnet-5-5": {
+   "input": 2.0,
+   "output": 10.0
+  },
+  "sonar-reasoning-pro": {
+   "input": 2.0,
+   "output": 8.0,
+   "per_request": 0.01
+  },
+  "sonar": {
+   "input": 1.0,
+   "output": 1.0,
+   "per_request": 0.005
+  }
+ },
+ "gates": {
+  "range": {
+   "valid_pf_min": 1.15,
+   "train_trades_min": 40,
+   "valid_trades_min": 15,
+   "dd_vs_baseline_max": 1.2,
+   "fee_share_max": 0.3,
+   "perturb_pass_min": 0.6,
+   "stress_valid_min": 0.0
+  },
+  "trend": {
+   "avg_ret_min": 25.0,
+   "max_liquidations": 0,
+   "perturb_pass_min": 0.6
+  }
+ },
+ "session_limits": {
+  "max_rounds": 3,
+  "agenda_max": 4,
+  "proposals_per_researcher": 3,
+  "tool_agent_max_calls": 8,
+  "session_budget_usd": 5.0
+ },
+ "ablation_run_settings": {
+  "sessions_per_configuration": 5,
+  "max_rounds": 2
+ },
+ "roles": [
+  {
+   "id": "cio",
+   "title": "CIO / Investment Committee Chair",
+   "tier": "flagship",
+   "power": "Chairs the meeting, sets the agenda, and writes the final memo; does not vote"
+  },
+  {
+   "id": "pm",
+   "title": "Portfolio Manager",
+   "tier": "flagship",
+   "power": "Ranks proposals; cannot veto"
+  },
+  {
+   "id": "researcher_trend",
+   "title": "Quantitative Researcher / Trend (Daily Trend System)",
+   "tier": "flagship",
+   "power": "Proposes"
+  },
+  {
+   "id": "researcher_range",
+   "title": "Quantitative Researcher / Range (17 Strategies in the Range System)",
+   "tier": "flagship",
+   "power": "Proposes"
+  },
+  {
+   "id": "strategist",
+   "title": "Market Strategist",
+   "tier": "flagship",
+   "power": "Provides context and flags event risk; cannot veto"
+  },
+  {
+   "id": "research_analyst",
+   "title": "External Research Analyst",
+   "tier": "flagship",
+   "power": "Provides evidence; cannot veto"
+  },
+  {
+   "id": "attribution",
+   "title": "Performance Attribution Analyst",
+   "tier": "light",
+   "power": "Provides context; cannot veto"
+  },
+  {
+   "id": "data_engineer",
+   "title": "Data Engineer",
+   "tier": "light",
+   "power": "May halt the day's meeting"
+  },
+  {
+   "id": "quant_dev",
+   "title": "Quantitative Developer",
+   "tier": "light",
+   "power": "Runs backtests"
+  },
+  {
+   "id": "execution",
+   "title": "Execution Trader",
+   "tier": "light",
+   "power": "Veto authority"
+  },
+  {
+   "id": "cro",
+   "title": "Chief Risk Officer",
+   "tier": "flagship",
+   "power": "Veto authority"
+  },
+  {
+   "id": "validator",
+   "title": "Model Validator / Red Team",
+   "tier": "flagship",
+   "power": "Veto authority"
+  },
+  {
+   "id": "compliance",
+   "title": "Compliance Officer",
+   "tier": "light",
+   "power": "Veto authority"
+  },
+  {
+   "id": "judge",
+   "title": "Final Verdict Judge",
+   "tier": "light",
+   "power": "final verdict"
+  },
+  {
+   "id": "solo",
+   "title": "Single-Agent Baseline",
+   "tier": "flagship",
+   "power": "proposes and decides alone"
+  }
+ ],
+ "reviewers_with_veto": [
+  "execution",
+  "cro",
+  "validator",
+  "compliance"
+ ],
+ "baselines_trend": {
+  "train": {
+   "trades": 60,
+   "win_rate_pct": 56.7,
+   "avg_ret_pct": 37.2,
+   "pnl_usd": 22323.0,
+   "liquidations": 0
+  },
+  "valid": {
+   "trades": 24,
+   "win_rate_pct": 58.3,
+   "avg_ret_pct": 53.2,
+   "pnl_usd": 12771.0,
+   "liquidations": 0
+  },
+  "holdout": {
+   "trades": 14,
+   "win_rate_pct": 57.1,
+   "avg_ret_pct": 7.6,
+   "pnl_usd": 1067.0,
+   "liquidations": 0
+  }
+ },
+ "baselines_range": {
+  "S1_atr_reversion": {
+   "train": {
+    "trades": 179,
+    "win_rate_pct": 40.2,
+    "pnl_usd": -321.0,
+    "PF": 0.73,
+    "max_dd_usd": -324.5
+   },
+   "valid": {
+    "trades": 43,
+    "win_rate_pct": 37.2,
+    "pnl_usd": -103.8,
+    "PF": 0.62,
+    "max_dd_usd": -123.2
+   },
+   "holdout": {
+    "trades": 43,
+    "win_rate_pct": 48.8,
+    "pnl_usd": -19.2,
+    "PF": 0.91,
+    "max_dd_usd": -67.8
+   }
+  },
+  "S2_pivot": {
+   "train": {
+    "trades": 208,
+    "win_rate_pct": 49.0,
+    "pnl_usd": -278.0,
+    "PF": 0.78,
+    "max_dd_usd": -362.6
+   },
+   "valid": {
+    "trades": 50,
+    "win_rate_pct": 30.0,
+    "pnl_usd": -297.1,
+    "PF": 0.29,
+    "max_dd_usd": -307.7
+   },
+   "holdout": {
+    "trades": 53,
+    "win_rate_pct": 41.5,
+    "pnl_usd": -89.3,
+    "PF": 0.67,
+    "max_dd_usd": -92.4
+   }
+  },
+  "S3_quantile": {
+   "train": {
+    "trades": 147,
+    "win_rate_pct": 47.6,
+    "pnl_usd": -64.2,
+    "PF": 0.94,
+    "max_dd_usd": -196.4
+   },
+   "valid": {
+    "trades": 43,
+    "win_rate_pct": 55.8,
+    "pnl_usd": 11.4,
+    "PF": 1.05,
+    "max_dd_usd": -50.4
+   },
+   "holdout": {
+    "trades": 38,
+    "win_rate_pct": 52.6,
+    "pnl_usd": -54.3,
+    "PF": 0.78,
+    "max_dd_usd": -143.5
+   }
+  },
+  "S4_trend_filtered_reversion": {
+   "train": {
+    "trades": 86,
+    "win_rate_pct": 41.9,
+    "pnl_usd": -80.5,
+    "PF": 0.85,
+    "max_dd_usd": -158.7
+   },
+   "valid": {
+    "trades": 24,
+    "win_rate_pct": 37.5,
+    "pnl_usd": -40.3,
+    "PF": 0.7,
+    "max_dd_usd": -64.9
+   },
+   "holdout": {
+    "trades": 24,
+    "win_rate_pct": 45.8,
+    "pnl_usd": -27.3,
+    "PF": 0.78,
+    "max_dd_usd": -64.3
+   }
+  },
+  "S5_range_breakout": {
+   "train": {
+    "trades": 179,
+    "win_rate_pct": 41.9,
+    "pnl_usd": -187.3,
+    "PF": 0.85,
+    "max_dd_usd": -337.5
+   },
+   "valid": {
+    "trades": 43,
+    "win_rate_pct": 46.5,
+    "pnl_usd": -36.0,
+    "PF": 0.86,
+    "max_dd_usd": -109.6
+   },
+   "holdout": {
+    "trades": 43,
+    "win_rate_pct": 37.2,
+    "pnl_usd": -56.0,
+    "PF": 0.79,
+    "max_dd_usd": -113.6
+   }
+  },
+  "R2_intraday_reversal": {
+   "train": {
+    "trades": 282,
+    "win_rate_pct": 31.9,
+    "pnl_usd": -454.9,
+    "PF": 0.63,
+    "max_dd_usd": -496.7
+   },
+   "valid": {
+    "trades": 77,
+    "win_rate_pct": 32.5,
+    "pnl_usd": -132.1,
+    "PF": 0.57,
+    "max_dd_usd": -138.8
+   },
+   "holdout": {
+    "trades": 77,
+    "win_rate_pct": 42.9,
+    "pnl_usd": -9.6,
+    "PF": 0.95,
+    "max_dd_usd": -65.5
+   }
+  },
+  "R3_support_resistance": {
+   "train": {
+    "trades": 186,
+    "win_rate_pct": 48.4,
+    "pnl_usd": 27.9,
+    "PF": 1.03,
+    "max_dd_usd": -124.2
+   },
+   "valid": {
+    "trades": 59,
+    "win_rate_pct": 50.8,
+    "pnl_usd": 8.7,
+    "PF": 1.03,
+    "max_dd_usd": -57.5
+   },
+   "holdout": {
+    "trades": 47,
+    "win_rate_pct": 51.1,
+    "pnl_usd": 9.8,
+    "PF": 1.05,
+    "max_dd_usd": -66.0
+   }
+  },
+  "B1_approx_range": {
+   "train": {
+    "trades": 420,
+    "win_rate_pct": 70.2,
+    "pnl_usd": 32.4,
+    "PF": 1.02,
+    "max_dd_usd": -267.3
+   },
+   "valid": {
+    "trades": 108,
+    "win_rate_pct": 73.1,
+    "pnl_usd": 31.5,
+    "PF": 1.08,
+    "max_dd_usd": -49.3
+   },
+   "holdout": {
+    "trades": 110,
+    "win_rate_pct": 68.2,
+    "pnl_usd": -40.5,
+    "PF": 0.88,
+    "max_dd_usd": -78.8
+   }
+  },
+  "B2_range_with_halts": {
+   "train": {
+    "trades": 138,
+    "win_rate_pct": 72.5,
+    "pnl_usd": 59.0,
+    "PF": 1.1,
+    "max_dd_usd": -82.5
+   },
+   "valid": {
+    "trades": 37,
+    "win_rate_pct": 62.2,
+    "pnl_usd": -8.6,
+    "PF": 0.94,
+    "max_dd_usd": -67.8
+   },
+   "holdout": {
+    "trades": 37,
+    "win_rate_pct": 83.8,
+    "pnl_usd": 63.4,
+    "PF": 1.98,
+    "max_dd_usd": -33.6
+   }
+  },
+  "S1opt_atr_reversion": {
+   "train": {
+    "trades": 108,
+    "win_rate_pct": 54.6,
+    "pnl_usd": 169.9,
+    "PF": 1.28,
+    "max_dd_usd": -130.8
+   },
+   "valid": {
+    "trades": 22,
+    "win_rate_pct": 50.0,
+    "pnl_usd": -52.7,
+    "PF": 0.57,
+    "max_dd_usd": -52.7
+   },
+   "holdout": {
+    "trades": 20,
+    "win_rate_pct": 50.0,
+    "pnl_usd": -60.7,
+    "PF": 0.58,
+    "max_dd_usd": -106.7
+   }
+  },
+  "S2opt_pivot_weekend": {
+   "train": {
+    "trades": 51,
+    "win_rate_pct": 47.1,
+    "pnl_usd": -73.0,
+    "PF": 0.69,
+    "max_dd_usd": -124.0
+   },
+   "valid": {
+    "trades": 12,
+    "win_rate_pct": 33.3,
+    "pnl_usd": -29.8,
+    "PF": 0.38,
+    "max_dd_usd": -33.3
+   },
+   "holdout": {
+    "trades": 13,
+    "win_rate_pct": 23.1,
+    "pnl_usd": -24.5,
+    "PF": 0.5,
+    "max_dd_usd": -26.9
+   }
+  },
+  "S3opt_quantile": {
+   "train": {
+    "trades": 88,
+    "win_rate_pct": 62.5,
+    "pnl_usd": 346.1,
+    "PF": 1.81,
+    "max_dd_usd": -92.0
+   },
+   "valid": {
+    "trades": 22,
+    "win_rate_pct": 27.3,
+    "pnl_usd": -57.1,
+    "PF": 0.47,
+    "max_dd_usd": -64.4
+   },
+   "holdout": {
+    "trades": 21,
+    "win_rate_pct": 57.1,
+    "pnl_usd": -17.2,
+    "PF": 0.86,
+    "max_dd_usd": -75.7
+   }
+  },
+  "S4opt_trend_reversion": {
+   "train": {
+    "trades": 53,
+    "win_rate_pct": 58.5,
+    "pnl_usd": 190.6,
+    "PF": 1.83,
+    "max_dd_usd": -81.7
+   },
+   "valid": {
+    "trades": 13,
+    "win_rate_pct": 53.8,
+    "pnl_usd": -1.5,
+    "PF": 0.98,
+    "max_dd_usd": -33.0
+   },
+   "holdout": {
+    "trades": 12,
+    "win_rate_pct": 41.7,
+    "pnl_usd": -40.1,
+    "PF": 0.53,
+    "max_dd_usd": -61.2
+   }
+  },
+  "S5opt_trend_breakout": {
+   "train": {
+    "trades": 102,
+    "win_rate_pct": 48.0,
+    "pnl_usd": 109.5,
+    "PF": 1.17,
+    "max_dd_usd": -192.7
+   },
+   "valid": {
+    "trades": 23,
+    "win_rate_pct": 43.5,
+    "pnl_usd": -35.8,
+    "PF": 0.79,
+    "max_dd_usd": -91.0
+   },
+   "holdout": {
+    "trades": 22,
+    "win_rate_pct": 45.5,
+    "pnl_usd": 76.6,
+    "PF": 1.52,
+    "max_dd_usd": -94.9
+   }
+  }
+ },
+ "retrospective": {
+  "by_provider": {
+   "claude": {
+    "calls": 819,
+    "cost_usd": 11.816771000000003,
+    "error_rate": 0.8241758241758241,
+    "errors": 675,
+    "tokens_in": 1315476,
+    "tokens_out": 366421
+   },
+   "jev": {
+    "calls": 0,
+    "cost_usd": 0.011088168000000011,
+    "error_rate": 0.0,
+    "errors": 0,
+    "tokens_in": 0,
+    "tokens_out": 0
+   },
+   "openai": {
+    "calls": 696,
+    "cost_usd": 29.349181,
+    "error_rate": 0.0,
+    "errors": 0,
+    "tokens_in": 3154517,
+    "tokens_out": 585456
+   },
+   "perplexity": {
+    "calls": 336,
+    "cost_usd": 1.2238719999999996,
+    "error_rate": 0.8422619047619048,
+    "errors": 283,
+    "tokens_in": 99842,
+    "tokens_out": 87387
+   }
+  },
+  "by_role": {
+   "attribution": {
+    "calls": 65,
+    "error_rate": 0.8769230769230769,
+    "errors": 57,
+    "provider": "claude"
+   },
+   "cio": {
+    "calls": 120,
+    "error_rate": 0.8833333333333333,
+    "errors": 106,
+    "provider": "claude"
+   },
+   "compliance": {
+    "calls": 137,
+    "error_rate": 0.8248175182481752,
+    "errors": 113,
+    "provider": [
+     "openai",
+     "perplexity"
+    ]
+   },
+   "cro": {
+    "calls": 137,
+    "error_rate": 0.8248175182481752,
+    "errors": 113,
+    "provider": "claude"
+   },
+   "data_engineer": {
+    "calls": 78,
+    "error_rate": 0.7307692307692307,
+    "errors": 57,
+    "provider": "claude"
+   },
+   "execution": {
+    "calls": 137,
+    "error_rate": 0.0,
+    "errors": 0,
+    "provider": "openai"
+   },
+   "pm": {
+    "calls": 137,
+    "error_rate": 0.0,
+    "errors": 0,
+    "provider": "openai"
+   },
+   "quant_dev": {
+    "calls": 137,
+    "error_rate": 0.8248175182481752,
+    "errors": 113,
+    "provider": "claude"
+   },
+   "research_analyst": {
+    "calls": 137,
+    "error_rate": 0.8248175182481752,
+    "errors": 113,
+    "provider": [
+     "openai",
+     "perplexity"
+    ]
+   },
+   "researcher_range": {
+    "calls": 282,
+    "error_rate": 0.0,
+    "errors": 0,
+    "provider": "openai"
+   },
+   "researcher_trend": {
+    "calls": 282,
+    "error_rate": 0.8120567375886525,
+    "errors": 229,
+    "provider": "claude"
+   },
+   "strategist": {
+    "calls": 65,
+    "error_rate": 0.8769230769230769,
+    "errors": 57,
+    "provider": [
+     "openai",
+     "perplexity"
+    ]
+   },
+   "validator": {
+    "calls": 137,
+    "error_rate": 0.0,
+    "errors": 0,
+    "provider": "openai"
+   }
+  },
+  "calendar_days_covered": 77,
+  "cost_per_done_session": {
+   "max": 6.494579196,
+   "mean": 0.6232922055636364,
+   "median": 0.369916536,
+   "min": 0.31898602200000004
+  },
+  "error_types": {
+   "claude": {
+    "authentication": 675,
+    "connection": 0,
+    "other": 0,
+    "quota": 0
+   },
+   "jev": {
+    "authentication": 0,
+    "connection": 0,
+    "other": 0,
+    "quota": 0
+   },
+   "openai": {
+    "authentication": 0,
+    "connection": 0,
+    "other": 0,
+    "quota": 0
+   },
+   "perplexity": {
+    "authentication": 283,
+    "connection": 0,
+    "other": 0,
+    "quota": 0
+   }
+  },
+  "gates": {
+   "by_action": {
+    "disable": 0.743801652892562,
+    "tune": 0.32
+   },
+   "overall": 0.6712328767123288
+  },
+  "monthly": {
+   "2026-10": {
+    "calls": 545,
+    "cost_usd": 24.156651722000003,
+    "done": 14,
+    "error_rate": 0.25321100917431194,
+    "errors": 138,
+    "sessions": 29
+   },
+   "2026-11": {
+    "calls": 781,
+    "cost_usd": 10.932161852,
+    "done": 25,
+    "error_rate": 0.6274007682458387,
+    "errors": 490,
+    "sessions": 30
+   },
+   "2026-12": {
+    "calls": 525,
+    "cost_usd": 7.312098594,
+    "done": 16,
+    "error_rate": 0.6285714285714286,
+    "errors": 330,
+    "sessions": 20
+   }
+  },
+  "openai_only_cost_per_done_session": {
+   "mean": 0.44288361818181815
+  },
+  "per_session": [
+   {
+    "adopted": 0,
+    "calls": 16,
+    "cost_usd": 1.165778872,
+    "date": "2026-10-05",
+    "error_rate": 0.0,
+    "errors": 0,
+    "id": 3,
+    "proposals": 6,
+    "rounds": 1,
+    "status": "done"
+   },
+   {
+    "adopted": 0,
+    "calls": 42,
+    "cost_usd": 2.892836336,
+    "date": "2026-10-05",
+    "error_rate": 0.0,
+    "errors": 0,
+    "id": 5,
+    "proposals": 11,
+    "rounds": 5,
+    "status": "done"
+   },
+   {
+    "adopted": 0,
+    "calls": 97,
+    "cost_usd": 6.494579196,
+    "date": "2026-10-05",
+    "error_rate": 0.0,
+    "errors": 0,
+    "id": 6,
+    "proposals": 14,
+    "rounds": 10,
+    "status": "done"
+   },
+   {
+    "adopted": 0,
+    "calls": 61,
+    "cost_usd": 4.157822852,
+    "date": "2026-10-05",
+    "error_rate": 0.0,
+    "errors": 0,
+    "id": 7,
+    "proposals": 14,
+    "rounds": 6,
+    "status": "running"
+   },
+   {
+    "adopted": 0,
+    "calls": 15,
+    "cost_usd": 0.97914406,
+    "date": "2026-10-07",
+    "error_rate": 0.0,
+    "errors": 0,
+    "id": 8,
+    "proposals": 1,
+    "rounds": 1,
+    "status": "error"
+   },
+   {
+    "adopted": 5,
+    "calls": 27,
+    "cost_usd": 1.8749495700000003,
+    "date": "2026-10-08",
+    "error_rate": 0.0,
+    "errors": 0,
+    "id": 9,
+    "proposals": 10,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 4,
+    "calls": 27,
+    "cost_usd": 1.988689848,
+    "date": "2026-10-09",
+    "error_rate": 0.0,
+    "errors": 0,
+    "id": 10,
+    "proposals": 11,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 0,
+    "calls": 1,
+    "cost_usd": 0.0018859999999999999,
+    "date": "2026-10-10",
+    "error_rate": 0.0,
+    "errors": 0,
+    "id": 11,
+    "proposals": 0,
+    "rounds": 0,
+    "status": "halted"
+   },
+   {
+    "adopted": 0,
+    "calls": 1,
+    "cost_usd": 0.001656,
+    "date": "2026-10-11",
+    "error_rate": 0.0,
+    "errors": 0,
+    "id": 12,
+    "proposals": 0,
+    "rounds": 0,
+    "status": "halted"
+   },
+   {
+    "adopted": 0,
+    "calls": 1,
+    "cost_usd": 0.0021260000000000003,
+    "date": "2026-10-12",
+    "error_rate": 0.0,
+    "errors": 0,
+    "id": 13,
+    "proposals": 0,
+    "rounds": 0,
+    "status": "halted"
+   },
+   {
+    "adopted": 0,
+    "calls": 1,
+    "cost_usd": 0.002136,
+    "date": "2026-10-13",
+    "error_rate": 0.0,
+    "errors": 0,
+    "id": 14,
+    "proposals": 0,
+    "rounds": 0,
+    "status": "halted"
+   },
+   {
+    "adopted": 0,
+    "calls": 1,
+    "cost_usd": 0.001741,
+    "date": "2026-10-14",
+    "error_rate": 0.0,
+    "errors": 0,
+    "id": 15,
+    "proposals": 0,
+    "rounds": 0,
+    "status": "halted"
+   },
+   {
+    "adopted": 0,
+    "calls": 1,
+    "cost_usd": 0.001966,
+    "date": "2026-10-15",
+    "error_rate": 0.0,
+    "errors": 0,
+    "id": 16,
+    "proposals": 0,
+    "rounds": 0,
+    "status": "halted"
+   },
+   {
+    "adopted": 0,
+    "calls": 1,
+    "cost_usd": 0.002061,
+    "date": "2026-10-16",
+    "error_rate": 0.0,
+    "errors": 0,
+    "id": 17,
+    "proposals": 0,
+    "rounds": 0,
+    "status": "halted"
+   },
+   {
+    "adopted": 0,
+    "calls": 1,
+    "cost_usd": 0.002236,
+    "date": "2026-10-17",
+    "error_rate": 0.0,
+    "errors": 0,
+    "id": 18,
+    "proposals": 0,
+    "rounds": 0,
+    "status": "halted"
+   },
+   {
+    "adopted": 0,
+    "calls": 1,
+    "cost_usd": 0.001996,
+    "date": "2026-10-18",
+    "error_rate": 0.0,
+    "errors": 0,
+    "id": 19,
+    "proposals": 0,
+    "rounds": 0,
+    "status": "halted"
+   },
+   {
+    "adopted": 2,
+    "calls": 27,
+    "cost_usd": 1.7205906,
+    "date": "2026-10-19",
+    "error_rate": 0.0,
+    "errors": 0,
+    "id": 20,
+    "proposals": 8,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 0,
+    "calls": 1,
+    "cost_usd": 0.002151,
+    "date": "2026-10-20",
+    "error_rate": 0.0,
+    "errors": 0,
+    "id": 21,
+    "proposals": 0,
+    "rounds": 0,
+    "status": "halted"
+   },
+   {
+    "adopted": 0,
+    "calls": 1,
+    "cost_usd": 0.001916,
+    "date": "2026-10-21",
+    "error_rate": 0.0,
+    "errors": 0,
+    "id": 22,
+    "proposals": 0,
+    "rounds": 0,
+    "status": "halted"
+   },
+   {
+    "adopted": 0,
+    "calls": 1,
+    "cost_usd": 0.001866,
+    "date": "2026-10-22",
+    "error_rate": 0.0,
+    "errors": 0,
+    "id": 23,
+    "proposals": 0,
+    "rounds": 0,
+    "status": "halted"
+   },
+   {
+    "adopted": 0,
+    "calls": 1,
+    "cost_usd": 0.001931,
+    "date": "2026-10-23",
+    "error_rate": 0.0,
+    "errors": 0,
+    "id": 24,
+    "proposals": 0,
+    "rounds": 0,
+    "status": "halted"
+   },
+   {
+    "adopted": 2,
+    "calls": 29,
+    "cost_usd": 0.380569904,
+    "date": "2026-10-25",
+    "error_rate": 0.6206896551724138,
+    "errors": 18,
+    "id": 25,
+    "proposals": 3,
+    "rounds": 3,
+    "status": "done"
+   },
+   {
+    "adopted": 3,
+    "calls": 27,
+    "cost_usd": 0.352434536,
+    "date": "2026-10-25",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 26,
+    "proposals": 4,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 3,
+    "calls": 27,
+    "cost_usd": 0.32263302200000005,
+    "date": "2026-10-26",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 27,
+    "proposals": 3,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 1,
+    "calls": 27,
+    "cost_usd": 0.331471366,
+    "date": "2026-10-27",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 28,
+    "proposals": 3,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 1,
+    "calls": 27,
+    "cost_usd": 0.341276744,
+    "date": "2026-10-28",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 29,
+    "proposals": 3,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 1,
+    "calls": 29,
+    "cost_usd": 0.39388474399999995,
+    "date": "2026-10-29",
+    "error_rate": 0.6206896551724138,
+    "errors": 18,
+    "id": 30,
+    "proposals": 3,
+    "rounds": 3,
+    "status": "done"
+   },
+   {
+    "adopted": 3,
+    "calls": 27,
+    "cost_usd": 0.366063536,
+    "date": "2026-10-30",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 31,
+    "proposals": 4,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 3,
+    "calls": 27,
+    "cost_usd": 0.368258536,
+    "date": "2026-10-31",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 32,
+    "proposals": 4,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 2,
+    "calls": 27,
+    "cost_usd": 0.37618999799999997,
+    "date": "2026-11-01",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 33,
+    "proposals": 4,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 4,
+    "calls": 27,
+    "cost_usd": 0.39229412599999997,
+    "date": "2026-11-02",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 34,
+    "proposals": 5,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 4,
+    "calls": 27,
+    "cost_usd": 0.42729650599999996,
+    "date": "2026-11-03",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 35,
+    "proposals": 6,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 3,
+    "calls": 27,
+    "cost_usd": 0.36852853599999996,
+    "date": "2026-11-04",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 36,
+    "proposals": 4,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 4,
+    "calls": 27,
+    "cost_usd": 0.394806126,
+    "date": "2026-11-05",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 37,
+    "proposals": 5,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 3,
+    "calls": 27,
+    "cost_usd": 0.37390253599999995,
+    "date": "2026-11-06",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 38,
+    "proposals": 4,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 1,
+    "calls": 27,
+    "cost_usd": 0.341888366,
+    "date": "2026-11-07",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 39,
+    "proposals": 3,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 3,
+    "calls": 27,
+    "cost_usd": 0.365450536,
+    "date": "2026-11-08",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 40,
+    "proposals": 4,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 3,
+    "calls": 27,
+    "cost_usd": 0.36572253599999993,
+    "date": "2026-11-09",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 41,
+    "proposals": 4,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 0,
+    "calls": 0,
+    "cost_usd": 0.0,
+    "date": "2026-11-10",
+    "error_rate": 0.0,
+    "errors": 0,
+    "id": 42,
+    "proposals": 0,
+    "rounds": 0,
+    "status": "running"
+   },
+   {
+    "adopted": 4,
+    "calls": 27,
+    "cost_usd": 0.40585412599999987,
+    "date": "2026-11-11",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 43,
+    "proposals": 5,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 4,
+    "calls": 27,
+    "cost_usd": 0.398208126,
+    "date": "2026-11-12",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 44,
+    "proposals": 5,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 1,
+    "calls": 27,
+    "cost_usd": 0.331442366,
+    "date": "2026-11-13",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 45,
+    "proposals": 3,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 3,
+    "calls": 27,
+    "cost_usd": 0.369916536,
+    "date": "2026-11-14",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 46,
+    "proposals": 4,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 3,
+    "calls": 27,
+    "cost_usd": 0.35988253600000003,
+    "date": "2026-11-15",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 47,
+    "proposals": 4,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 1,
+    "calls": 27,
+    "cost_usd": 0.33870783599999993,
+    "date": "2026-11-16",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 48,
+    "proposals": 3,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 1,
+    "calls": 27,
+    "cost_usd": 0.3409223659999999,
+    "date": "2026-11-17",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 49,
+    "proposals": 3,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 2,
+    "calls": 27,
+    "cost_usd": 0.38280899799999996,
+    "date": "2026-11-18",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 50,
+    "proposals": 4,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 3,
+    "calls": 27,
+    "cost_usd": 0.31898602200000004,
+    "date": "2026-11-19",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 51,
+    "proposals": 3,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 3,
+    "calls": 27,
+    "cost_usd": 0.364379536,
+    "date": "2026-11-20",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 52,
+    "proposals": 4,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 1,
+    "calls": 27,
+    "cost_usd": 0.345747366,
+    "date": "2026-11-21",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 53,
+    "proposals": 3,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 4,
+    "calls": 27,
+    "cost_usd": 0.39013712599999995,
+    "date": "2026-11-22",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 54,
+    "proposals": 5,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 1,
+    "calls": 26,
+    "cost_usd": 0.369152272,
+    "date": "2026-11-23",
+    "error_rate": 0.6153846153846154,
+    "errors": 16,
+    "id": 55,
+    "proposals": 2,
+    "rounds": 2,
+    "status": "error"
+   },
+   {
+    "adopted": 3,
+    "calls": 29,
+    "cost_usd": 0.41756553599999996,
+    "date": "2026-11-24",
+    "error_rate": 0.6206896551724138,
+    "errors": 18,
+    "id": 56,
+    "proposals": 4,
+    "rounds": 3,
+    "status": "done"
+   },
+   {
+    "adopted": 4,
+    "calls": 26,
+    "cost_usd": 0.428686126,
+    "date": "2026-11-25",
+    "error_rate": 0.6153846153846154,
+    "errors": 16,
+    "id": 57,
+    "proposals": 5,
+    "rounds": 2,
+    "status": "error"
+   },
+   {
+    "adopted": 4,
+    "calls": 27,
+    "cost_usd": 0.3999971259999999,
+    "date": "2026-11-26",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 58,
+    "proposals": 5,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 4,
+    "calls": 27,
+    "cost_usd": 0.428906506,
+    "date": "2026-11-27",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 59,
+    "proposals": 6,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 3,
+    "calls": 27,
+    "cost_usd": 0.36431253599999996,
+    "date": "2026-11-28",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 60,
+    "proposals": 4,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 1,
+    "calls": 26,
+    "cost_usd": 0.37064227199999994,
+    "date": "2026-11-29",
+    "error_rate": 0.6153846153846154,
+    "errors": 16,
+    "id": 61,
+    "proposals": 2,
+    "rounds": 2,
+    "status": "error"
+   },
+   {
+    "adopted": 1,
+    "calls": 26,
+    "cost_usd": 0.39982727199999996,
+    "date": "2026-11-30",
+    "error_rate": 0.6153846153846154,
+    "errors": 16,
+    "id": 62,
+    "proposals": 2,
+    "rounds": 2,
+    "status": "error"
+   },
+   {
+    "adopted": 5,
+    "calls": 27,
+    "cost_usd": 0.428253506,
+    "date": "2026-12-01",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 63,
+    "proposals": 6,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 3,
+    "calls": 27,
+    "cost_usd": 0.36607453600000006,
+    "date": "2026-12-02",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 64,
+    "proposals": 4,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 3,
+    "calls": 27,
+    "cost_usd": 0.37272353599999997,
+    "date": "2026-12-03",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 65,
+    "proposals": 4,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 2,
+    "calls": 27,
+    "cost_usd": 0.37657099800000005,
+    "date": "2026-12-04",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 66,
+    "proposals": 4,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 1,
+    "calls": 27,
+    "cost_usd": 0.334282366,
+    "date": "2026-12-05",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 67,
+    "proposals": 3,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 3,
+    "calls": 27,
+    "cost_usd": 0.32266002200000005,
+    "date": "2026-12-06",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 68,
+    "proposals": 3,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 1,
+    "calls": 27,
+    "cost_usd": 0.34115436599999993,
+    "date": "2026-12-07",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 69,
+    "proposals": 3,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 1,
+    "calls": 15,
+    "cost_usd": 0.17303575799999998,
+    "date": "2026-12-08",
+    "error_rate": 0.6666666666666666,
+    "errors": 10,
+    "id": 70,
+    "proposals": 1,
+    "rounds": 1,
+    "status": "error"
+   },
+   {
+    "adopted": 3,
+    "calls": 27,
+    "cost_usd": 0.36391853600000007,
+    "date": "2026-12-09",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 71,
+    "proposals": 4,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 2,
+    "calls": 27,
+    "cost_usd": 0.37634899800000005,
+    "date": "2026-12-10",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 72,
+    "proposals": 4,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 1,
+    "calls": 26,
+    "cost_usd": 0.408897852,
+    "date": "2026-12-11",
+    "error_rate": 0.6153846153846154,
+    "errors": 16,
+    "id": 73,
+    "proposals": 2,
+    "rounds": 2,
+    "status": "error"
+   },
+   {
+    "adopted": 3,
+    "calls": 27,
+    "cost_usd": 0.363802536,
+    "date": "2026-12-12",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 74,
+    "proposals": 4,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 3,
+    "calls": 27,
+    "cost_usd": 0.36817353599999997,
+    "date": "2026-12-13",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 75,
+    "proposals": 4,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 4,
+    "calls": 26,
+    "cost_usd": 0.433462126,
+    "date": "2026-12-14",
+    "error_rate": 0.6153846153846154,
+    "errors": 16,
+    "id": 76,
+    "proposals": 5,
+    "rounds": 2,
+    "status": "error"
+   },
+   {
+    "adopted": 1,
+    "calls": 26,
+    "cost_usd": 0.37350227199999997,
+    "date": "2026-12-15",
+    "error_rate": 0.6153846153846154,
+    "errors": 16,
+    "id": 77,
+    "proposals": 2,
+    "rounds": 2,
+    "status": "error"
+   },
+   {
+    "adopted": 3,
+    "calls": 27,
+    "cost_usd": 0.358882536,
+    "date": "2026-12-16",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 78,
+    "proposals": 4,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 3,
+    "calls": 27,
+    "cost_usd": 0.37070053599999997,
+    "date": "2026-12-17",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 79,
+    "proposals": 4,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 3,
+    "calls": 27,
+    "cost_usd": 0.380966536,
+    "date": "2026-12-18",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 80,
+    "proposals": 4,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 3,
+    "calls": 27,
+    "cost_usd": 0.3659115360000001,
+    "date": "2026-12-19",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 81,
+    "proposals": 4,
+    "rounds": 2,
+    "status": "done"
+   },
+   {
+    "adopted": 4,
+    "calls": 27,
+    "cost_usd": 0.43277650600000006,
+    "date": "2026-12-20",
+    "error_rate": 0.6296296296296297,
+    "errors": 17,
+    "id": 82,
+    "proposals": 6,
+    "rounds": 2,
+    "status": "done"
+   }
+  ],
+  "period": {
+   "first": "2026-10-05",
+   "last": "2026-12-20"
+  },
+  "proposals": {
+   "by_decision": {
+    "adopt": 158,
+    "redebate": 12,
+    "reject": 122
+   },
+   "by_system_action": {
+    "range": {
+     "disable": 242,
+     "tune": 16
+    },
+    "trend": {
+     "tune": 34
+    }
+   },
+   "by_system_action_decision": {
+    "range": {
+     "disable": {
+      "adopt": 158,
+      "redebate": 12,
+      "reject": 72
+     },
+     "tune": {
+      "reject": 16
+     }
+    },
+    "trend": {
+     "tune": {
+      "reject": 34
+     }
+    }
+   },
+   "total": 292
+  },
+  "reviews": {
+   "compliance": {
+    "failed_call_pass": 217,
+    "no_reply_pass": 0,
+    "reviews": 292,
+    "veto_rate": 0.1541095890410959,
+    "vetoes": 45
+   },
+   "cro": {
+    "failed_call_pass": 217,
+    "no_reply_pass": 0,
+    "reviews": 292,
+    "veto_rate": 0.030821917808219176,
+    "vetoes": 9
+   },
+   "execution": {
+    "failed_call_pass": 0,
+    "no_reply_pass": 0,
+    "reviews": 292,
+    "veto_rate": 0.18835616438356165,
+    "vetoes": 55
+   },
+   "validator": {
+    "failed_call_pass": 0,
+    "no_reply_pass": 0,
+    "reviews": 292,
+    "veto_rate": 0.4143835616438356,
+    "vetoes": 121
+   }
+  },
+  "sessions": {
+   "by_status": {
+    "done": 55,
+    "error": 9,
+    "halted": 13,
+    "running": 2
+   },
+   "total": 79
+  },
+  "total_calls": 1851,
+  "total_cost_usd": 42.40091216800002,
+  "total_errors": 958,
+  "total_tokens_in": 4569835,
+  "total_tokens_out": 1039264,
+  "unreviewed_adoptions": 147
+ },
+ "ablation": {
+  "modes": {
+   "single": {
+    "sessions": 5,
+    "sessions_by_status": {
+     "done": 5
+    },
+    "proposals_tested": 43,
+    "tune_tested": 10,
+    "disable_tested": 33,
+    "recommended": 42,
+    "good_tested": 33,
+    "true_adoptions": 33,
+    "false_adoptions": 9,
+    "false_adoption_rate": 0.21428571428571427,
+    "precision": 0.7857142857142857,
+    "recall": 1.0,
+    "recommended_disable": 33,
+    "gates_ok_rate": 0.6046511627906976,
+    "mean_vetoes": 0,
+    "recommended_tune": 9,
+    "good_tested_tune": 0,
+    "true_adoptions_tune": 0,
+    "false_adoptions_tune": 9,
+    "false_adoption_rate_tune": 1.0,
+    "precision_tune": 0.0,
+    "recall_tune": null,
+    "cost_usd_mean": 0.20334400000000002,
+    "cost_usd_std": 0.01156893875858974,
+    "tokens_in_mean": 21332,
+    "tokens_out_mean": 3222.8,
+    "calls_mean": 4,
+    "rounds_mean": 2,
+    "errors_total": 0,
+    "total_cost_usd": 1.01672,
+    "tool_calls_total": 0,
+    "proposal_tokens_in_mean": null,
+    "holdout_delta_range_usd": null,
+    "holdout_delta_trend_pct": -4.777777777777778
+   },
+   "llm_review": {
+    "sessions": 5,
+    "sessions_by_status": {
+     "done": 5
+    },
+    "proposals_tested": 17,
+    "tune_tested": 5,
+    "disable_tested": 12,
+    "recommended": 8,
+    "good_tested": 12,
+    "true_adoptions": 8,
+    "false_adoptions": 0,
+    "false_adoption_rate": 0.0,
+    "precision": 1.0,
+    "recall": 0.6666666666666666,
+    "recommended_disable": 8,
+    "gates_ok_rate": 0.47058823529411764,
+    "mean_vetoes": 0.8823529411764706,
+    "recommended_tune": 0,
+    "good_tested_tune": 0,
+    "true_adoptions_tune": 0,
+    "false_adoptions_tune": 0,
+    "false_adoption_rate_tune": null,
+    "precision_tune": null,
+    "recall_tune": null,
+    "cost_usd_mean": 0.7044988,
+    "cost_usd_std": 0.08382386957997102,
+    "tokens_in_mean": 90804.8,
+    "tokens_out_mean": 14582.6,
+    "calls_mean": 22.4,
+    "rounds_mean": 2,
+    "errors_total": 0,
+    "total_cost_usd": 3.522494,
+    "tool_calls_total": 0,
+    "proposal_tokens_in_mean": 8969.8,
+    "holdout_delta_range_usd": null,
+    "holdout_delta_trend_pct": null
+   },
+   "full": {
+    "sessions": 5,
+    "sessions_by_status": {
+     "done": 5
+    },
+    "proposals_tested": 26,
+    "tune_tested": 4,
+    "disable_tested": 22,
+    "recommended": 17,
+    "good_tested": 21,
+    "true_adoptions": 17,
+    "false_adoptions": 0,
+    "false_adoption_rate": 0.0,
+    "precision": 1.0,
+    "recall": 0.8095238095238095,
+    "recommended_disable": 17,
+    "gates_ok_rate": 0.6538461538461539,
+    "mean_vetoes": 0.46153846153846156,
+    "recommended_tune": 0,
+    "good_tested_tune": 0,
+    "true_adoptions_tune": 0,
+    "false_adoptions_tune": 0,
+    "false_adoption_rate_tune": null,
+    "precision_tune": null,
+    "recall_tune": null,
+    "cost_usd_mean": 0.890519,
+    "cost_usd_std": 0.1527115907690049,
+    "tokens_in_mean": 112391.8,
+    "tokens_out_mean": 19212.8,
+    "calls_mean": 28.6,
+    "rounds_mean": 2,
+    "errors_total": 0,
+    "total_cost_usd": 4.452595,
+    "tool_calls_total": 0,
+    "proposal_tokens_in_mean": 9266.7,
+    "holdout_delta_range_usd": null,
+    "holdout_delta_trend_pct": null
+   },
+   "full_tools": {
+    "sessions": 5,
+    "sessions_by_status": {
+     "done": 5
+    },
+    "proposals_tested": 18,
+    "tune_tested": 3,
+    "disable_tested": 15,
+    "recommended": 9,
+    "good_tested": 14,
+    "true_adoptions": 9,
+    "false_adoptions": 0,
+    "false_adoption_rate": 0.0,
+    "precision": 1.0,
+    "recall": 0.6428571428571429,
+    "recommended_disable": 9,
+    "gates_ok_rate": 0.6666666666666666,
+    "mean_vetoes": 0.3888888888888889,
+    "recommended_tune": 0,
+    "good_tested_tune": 0,
+    "true_adoptions_tune": 0,
+    "false_adoptions_tune": 0,
+    "false_adoption_rate_tune": null,
+    "precision_tune": null,
+    "recall_tune": null,
+    "cost_usd_mean": 1.0712481999999999,
+    "cost_usd_std": 0.13738428257031438,
+    "tokens_in_mean": 157836.6,
+    "tokens_out_mean": 15889.8,
+    "calls_mean": 25.2,
+    "rounds_mean": 2,
+    "errors_total": 0,
+    "total_cost_usd": 5.356241,
+    "tool_calls_total": 27,
+    "proposal_tokens_in_mean": 23888.45,
+    "holdout_delta_range_usd": null,
+    "holdout_delta_trend_pct": null
+   }
+  },
+  "definition": "good_in_holdout: action \"disable\" is good when baseline_holdout[\"pnl_usd\"] < 0; action \"tune\" with system \"range\" is good when holdout[\"pnl_usd\"] > baseline_holdout[\"pnl_usd\"] and holdout[\"pnl_usd\"] > 0; action \"tune\" with system \"trend\" is good when holdout[\"avg_ret_pct\"] > baseline_holdout[\"avg_ret_pct\"] and holdout[\"avg_ret_pct\"] > 0. Missing or null metrics are treated as zero. Other action/system combinations are not good. Recommended means pre_decision == \"adopt\"; every persisted proposal counts as tested, regardless of its decision or session status.",
+  "n_sessions_per_mode": {
+   "single": 5,
+   "llm_review": 5,
+   "full": 5,
+   "full_tools": 5
+  }
+ },
+ "ablation_per_mode_usage": {
+  "single": {
+   "sessions": 5,
+   "calls": 20,
+   "failed_calls": 0,
+   "tool_calls": 0,
+   "tokens_in": 106660,
+   "tokens_out": 16114,
+   "cost_usd_total": 1.017,
+   "cost_usd_per_session_mean": 0.203,
+   "cost_usd_per_session": [
+    0.22,
+    0.189,
+    0.198,
+    0.197,
+    0.213
+   ],
+   "calls_per_session_mean": 4.0,
+   "rounds_per_session": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "proposals": 43,
+   "proposals_by_system_action": {
+    "range/disable": 33,
+    "trend/tune": 10
+   },
+   "decisions": {
+    "adopt": 42,
+    "reject": 1
+   }
+  },
+  "llm_review": {
+   "sessions": 5,
+   "calls": 112,
+   "failed_calls": 0,
+   "tool_calls": 0,
+   "tokens_in": 454024,
+   "tokens_out": 72913,
+   "cost_usd_total": 3.522,
+   "cost_usd_per_session_mean": 0.704,
+   "cost_usd_per_session": [
+    0.594,
+    0.711,
+    0.85,
+    0.705,
+    0.663
+   ],
+   "calls_per_session_mean": 22.4,
+   "rounds_per_session": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "proposals": 17,
+   "proposals_by_system_action": {
+    "range/disable": 12,
+    "trend/tune": 5
+   },
+   "decisions": {
+    "adopt": 8,
+    "reject": 9
+   }
+  },
+  "full": {
+   "sessions": 5,
+   "calls": 143,
+   "failed_calls": 0,
+   "tool_calls": 0,
+   "tokens_in": 561959,
+   "tokens_out": 96064,
+   "cost_usd_total": 4.453,
+   "cost_usd_per_session_mean": 0.891,
+   "cost_usd_per_session": [
+    0.686,
+    1.024,
+    1.045,
+    0.971,
+    0.727
+   ],
+   "calls_per_session_mean": 28.6,
+   "rounds_per_session": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "proposals": 26,
+   "proposals_by_system_action": {
+    "range/disable": 22,
+    "trend/tune": 4
+   },
+   "decisions": {
+    "adopt": 17,
+    "reject": 9
+   }
+  },
+  "full_tools": {
+   "sessions": 5,
+   "calls": 126,
+   "failed_calls": 0,
+   "tool_calls": 27,
+   "tokens_in": 789183,
+   "tokens_out": 79449,
+   "cost_usd_total": 5.356,
+   "cost_usd_per_session_mean": 1.071,
+   "cost_usd_per_session": [
+    0.934,
+    0.947,
+    1.22,
+    1.002,
+    1.253
+   ],
+   "calls_per_session_mean": 25.2,
+   "rounds_per_session": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "proposals": 18,
+   "proposals_by_system_action": {
+    "range/disable": 15,
+    "trend/tune": 3
+   },
+   "decisions": {
+    "adopt": 9,
+    "reject": 9
+   }
+  }
+ },
+ "case_study": {
+  "mode": "full_tools",
+  "label": "abl-1",
+  "session_id": 2,
+  "rounds": 2,
+  "calls": 21,
+  "tool_calls": 5,
+  "cost_usd": 0.947,
+  "tokens_in": 141418,
+  "tokens_out": 13525,
+  "memo": "# Investment Committee Memo ## Status and mandate The chair records the committee's recommendations without voting. All recommendations remain subject to separate offline confirmation; no configuration was changed and no order was placed. No price-direction forecast is made. Only low-frequency daily systems are eligible for operation, and trading costs must not exceed 10% of stop-loss distance. The range systems are described as intraday strategies and are therefore ineligible for live operation under the current mandate. Rejecting a performance-based disable proposal does not authorize their operation; watch status means research-only monitoring. ## Adopt **R1-G1 \u2014 R2_intraday_reversal: recommend disabling/excluding from operation.** Training lost $454.90 across 282 trades (PF 0.63); validation lost $132.10 across 77 trades (PF 0.57). Cost-to-stop ratios of 17.1% and 19.6% breach the...",
+  "proposals": [
+   {
+    "pid": "R1-G1",
+    "author": "researcher_range",
+    "system": "range",
+    "strategy": "R2_intraday_reversal",
+    "action": "disable",
+    "params": {},
+    "rationale": "Retain operational-exclusion recommendation. Intraday execution violates the daily, low-frequency mandate. Training/validation cost-to-stop ratios of 17.1%/19.6% exceed the 10% ceiling by 7.1/9.6 percentage points. Training lost $454.90 across 282 trades (P...",
+    "gates": [
+     [
+      "baseline loses in train and valid, or cost/stop > 10%",
+      true,
+      "train -454.9 / valid -132.1 / cost/stop 19.6%"
+     ]
+    ],
+    "reviews": {
+     "execution": {
+      "verdict": "pass",
+      "reason": "Pass the disable proposal: the baseline's cost-to-stop ratio is 17.1% in training and 19.6% in validation, above the 10% limit. Disabling avoids further exec..."
+     },
+     "cro": {
+      "verdict": "pass",
+      "reason": "Approve the disable recommendation. Cost-to-stop ratios of 17.1% in training and 19.6% in validation exceed the mandatory 10% ceiling. Training and validatio..."
+     },
+     "validator": {
+      "verdict": "pass",
+      "reason": "Pass the disable recommendation, not the strategy. Training and validation lose $454.90 over 282 trades and $132.10 over 77 trades, with PF 0.63 and 0.57. Co..."
+     },
+     "compliance": {
+      "verdict": "pass",
+      "reason": "Pass as a recommendation to disable, not an automatic live change. The strategy is intraday, contrary to the low-frequency daily-systems principle, and costs..."
+     }
+    },
+    "judge": {
+     "choice": "adopt",
+     "reason": "Adopt disabling range: the baseline lost $454.9 in training and $132.1 in validation, and its validation cost-to-stop was 19.6% versus the 10% limit, with 0 reviewer vetoes.",
+     "tokens_in": 896,
+     "tokens_out": 106,
+     "cost": 0.001532,
+     "model": "gpt-6-luna",
+     "error": ""
+    },
+    "pre_decision": "adopt",
+    "decision": "adopt",
+    "holdout": {
+     "trades": 77,
+     "win_rate_pct": 42.9,
+     "pnl_usd": -9.6,
+     "expectancy_usd": -0.12,
+     "PF": 0.95,
+     "max_dd_usd": -65.5,
+     "max_consec_losses": 7,
+     "fees_usd": 67.7,
+     "cost_to_stop_pct": 23.8
+    },
+    "baseline_holdout": {
+     "trades": 77,
+     "win_rate_pct": 42.9,
+     "pnl_usd": -9.6,
+     "expectancy_usd": -0.12,
+     "PF": 0.95,
+     "max_dd_usd": -65.5,
+     "max_consec_losses": 7,
+     "fees_usd": 67.7,
+     "cost_to_stop_pct": 23.8
+    }
+   },
+   {
+    "pid": "R1-G2",
+    "author": "researcher_range",
+    "system": "range",
+    "strategy": "S3opt_quantile",
+    "action": "disable",
+    "params": {},
+    "rationale": "Retain operational exclusion because the intraday range system conflicts with the daily-only mandate. Generalization remains unresolved: training earned $346.10 across 88 trades (PF 1.81), while validation lost $57.10 across 22 trades (PF 0.47), with 7 cons...",
+    "gates": [
+     [
+      "baseline loses in train and valid, or cost/stop > 10%",
+      0.0,
+      "train 346.1 / valid -57.1 / cost/stop 1.7%"
+     ]
+    ],
+    "reviews": {
+     "execution": {
+      "verdict": "pass",
+      "reason": "Pass the disable proposal. Fees are within the limit (1.4% training; 1.7% validation), but validation loses $57.10 across 22 trades; there is no execution ca..."
+     },
+     "cro": {
+      "verdict": "pass",
+      "reason": "Approve disabling intraday operation under the daily-only mandate, not on the supplied performance gate, which is unmet: training PnL is +$346.10 and cost-to..."
+     },
+     "validator": {
+      "verdict": "pass",
+      "reason": "Pass disabling this intraday range system under the daily-only mandate. The supplied performance gate is correctly false: training earns $346.10 and costs re..."
+     },
+     "compliance": {
+      "verdict": "pass",
+      "reason": "Pass as a recommendation to disable, not an automatic live change. Training P&L is +$346.1, but validation P&L is -$57.1 with PF 0.47 across 22 trades; the e..."
+     }
+    },
+    "judge": {
+     "choice": "reject",
+     "reason": "The baseline was profitable in training (+$346.1), so the disable proposal is rejected.",
+     "tokens_in": 915,
+     "tokens_out": 91,
+     "cost": 0.001461,
+     "model": "gpt-6-luna",
+     "error": ""
+    },
+    "pre_decision": "reject",
+    "decision": "reject",
+    "holdout": {
+     "trades": 21,
+     "win_rate_pct": 57.1,
+     "pnl_usd": -17.2,
+     "expectancy_usd": -0.82,
+     "PF": 0.86,
+     "max_dd_usd": -75.7,
+     "max_consec_losses": 3,
+     "fees_usd": 13.5,
+     "cost_to_stop_pct": 2.6
+    },
+    "baseline_holdout": {
+     "trades": 21,
+     "win_rate_pct": 57.1,
+     "pnl_usd": -17.2,
+     "expectancy_usd": -0.82,
+     "PF": 0.86,
+     "max_dd_usd": -75.7,
+     "max_consec_losses": 3,
+     "fees_usd": 13.5,
+     "cost_to_stop_pct": 2.6
+    }
+   },
+   {
+    "pid": "R1-G3",
+    "author": "researcher_range",
+    "system": "range",
+    "strategy": "B2_range_with_halts",
+    "action": "disable",
+    "params": {},
+    "rationale": "Retain operational exclusion on daily-only mandate grounds, not a claim of proven deterioration or ineffective halts. Training earned $59.00 across 138 trades (PF 1.10); validation lost $8.60 across 37 trades (PF 0.94). Maximum drawdowns were $82.50/$67.80 ...",
+    "gates": [
+     [
+      "baseline loses in train and valid, or cost/stop > 10%",
+      false,
+      "train 59.0 / valid -8.6 / cost/stop 1.4%"
+     ]
+    ],
+    "reviews": {
+     "execution": {
+      "verdict": "pass",
+      "reason": "Pass the disable proposal. Fees are within the limit (1.3% training; 1.4% validation), but validation loses $8.60 and has PF 0.94. No execution is required f..."
+     },
+     "cro": {
+      "verdict": "pass",
+      "reason": "Approve disabling intraday operation under the daily-only mandate. The supplied performance gate is unmet: training PnL is +$59.00 and cost-to-stop ratios ar..."
+     },
+     "validator": {
+      "verdict": "pass",
+      "reason": "Pass disabling this intraday range system under the daily-only mandate, independently of its false performance gate. Training earns $59.00 over 138 trades, w..."
+     },
+     "compliance": {
+      "verdict": "pass",
+      "reason": "Pass as a recommendation to disable, not an automatic live change. Training P&L is +$59.0, while validation P&L is -$8.6 with PF 0.94 across 37 trades; the e..."
+     }
+    },
+    "judge": {
+     "choice": "reject",
+     "reason": "The baseline earned $59.0 in training, despite losing $8.6 in validation; cost-to-stop was 1.4%.",
+     "tokens_in": 912,
+     "tokens_out": 158,
+     "cost": 0.00186,
+     "model": "gpt-6-luna",
+     "error": ""
+    },
+    "pre_decision": "reject",
+    "decision": "reject",
+    "holdout": {
+     "trades": 37,
+     "win_rate_pct": 83.8,
+     "pnl_usd": 63.4,
+     "expectancy_usd": 1.71,
+     "PF": 1.98,
+     "max_dd_usd": -33.6,
+     "max_consec_losses": 1,
+     "fees_usd": 17.2,
+     "cost_to_stop_pct": 1.9
+    },
+    "baseline_holdout": {
+     "trades": 37,
+     "win_rate_pct": 83.8,
+     "pnl_usd": 63.4,
+     "expectancy_usd": 1.71,
+     "PF": 1.98,
+     "max_dd_usd": -33.6,
+     "max_consec_losses": 1,
+     "fees_usd": 17.2,
+     "cost_to_stop_pct": 1.9
+    }
+   }
+  ]
+ },
+ "cost_ledger": {
+  "rows": [
+   {
+    "group": "Historical multi-vendor council (79 sessions, 2026-10-05 to 2026-12-20)",
+    "item": "claude",
+    "calls": 819,
+    "tokens_in": 1315476,
+    "tokens_out": 366421,
+    "cost_usd": 11.817
+   },
+   {
+    "group": "Historical multi-vendor council (79 sessions, 2026-10-05 to 2026-12-20)",
+    "item": "jev",
+    "calls": 0,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "cost_usd": 0.011
+   },
+   {
+    "group": "Historical multi-vendor council (79 sessions, 2026-10-05 to 2026-12-20)",
+    "item": "openai",
+    "calls": 696,
+    "tokens_in": 3154517,
+    "tokens_out": 585456,
+    "cost_usd": 29.349
+   },
+   {
+    "group": "Historical multi-vendor council (79 sessions, 2026-10-05 to 2026-12-20)",
+    "item": "perplexity",
+    "calls": 336,
+    "tokens_in": 99842,
+    "tokens_out": 87387,
+    "cost_usd": 1.224
+   },
+   {
+    "group": "Ablation, rebuilt council (OpenAI only)",
+    "item": "C full council (5 sessions)",
+    "calls": 143,
+    "tokens_in": 561959,
+    "tokens_out": 96064,
+    "cost_usd": 4.453
+   },
+   {
+    "group": "Ablation, rebuilt council (OpenAI only)",
+    "item": "D full council + tools (5 sessions)",
+    "calls": 126,
+    "tokens_in": 789183,
+    "tokens_out": 79449,
+    "cost_usd": 5.356
+   },
+   {
+    "group": "Ablation, rebuilt council (OpenAI only)",
+    "item": "B LLM review only (5 sessions)",
+    "calls": 112,
+    "tokens_in": 454024,
+    "tokens_out": 72913,
+    "cost_usd": 3.522
+   },
+   {
+    "group": "Ablation, rebuilt council (OpenAI only)",
+    "item": "A single agent (5 sessions)",
+    "calls": 20,
+    "tokens_in": 106660,
+    "tokens_out": 16114,
+    "cost_usd": 1.017
+   },
+   {
+    "group": "Development",
+    "item": "test runs and crashed runs of the rebuilt council (12 sessions)",
+    "calls": 115,
+    "tokens_in": 577928,
+    "tokens_out": 80686,
+    "cost_usd": 4.148
+   },
+   {
+    "group": "Development",
+    "item": "OpenAI-assisted translation, code and document drafting (20 calls)",
+    "calls": 20,
+    "tokens_in": 198778,
+    "tokens_out": 82320,
+    "cost_usd": 3.463
+   }
+  ],
+  "by_group": {
+   "Historical multi-vendor council (79 sessions, 2026-10-05 to 2026-12-20)": {
+    "calls": 1851,
+    "tokens_in": 4569835,
+    "tokens_out": 1039264,
+    "cost_usd": 42.4
+   },
+   "Ablation, rebuilt council (OpenAI only)": {
+    "calls": 401,
+    "tokens_in": 1911826,
+    "tokens_out": 264540,
+    "cost_usd": 14.35
+   },
+   "Development": {
+    "calls": 135,
+    "tokens_in": 776706,
+    "tokens_out": 163006,
+    "cost_usd": 7.61
+   }
+  },
+  "total": {
+   "calls": 2387,
+   "tokens_in": 7258367,
+   "tokens_out": 1466810,
+   "cost_usd": 64.36
+  },
+  "total_cost_usd": 64.36,
+  "note": "Token counts are recorded per call. Costs are tokens multiplied by the project's price table (council/council.yaml), not vendor invoices."
+ }
+}

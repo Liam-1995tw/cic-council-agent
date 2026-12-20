@@ -1,0 +1,14 @@
+{"task": "translate 7 engine files to English", "model": "gpt-6-astra", "tokens_in": 15378, "tokens_out": 13736, "cost": 0.489, "calls": 7}
+{"task": "write judge.py", "model": "gpt-6-astra", "tokens_in": 4784, "tokens_out": 2103, "cost": 0.087, "calls": 1}
+{"task": "write roles.py", "model": "gpt-6-astra", "tokens_in": 3685, "tokens_out": 3571, "cost": 0.1256, "calls": 1}
+{"task": "write agent.py", "model": "gpt-6-astra", "tokens_in": 8226, "tokens_out": 2594, "cost": 0.119, "calls": 1}
+{"task": "write run.py", "model": "gpt-6-astra", "tokens_in": 23294, "tokens_out": 11827, "cost": 0.4713, "calls": 1}
+{"task": "write ablation.py", "model": "gpt-6-astra", "tokens_in": 11856, "tokens_out": 3775, "cost": 0.1725, "calls": 1}
+{"task": "write retrospective.py", "model": "gpt-6-astra", "tokens_in": 1480, "tokens_out": 6450, "cost": 0.2009, "calls": 1}
+{"task": "write app.py", "model": "gpt-6-astra", "tokens_in": 12643, "tokens_out": 5983, "cost": 0.2427, "calls": 1}
+{"task": "write README.md", "model": "gpt-6-astra", "tokens_in": 4746, "tokens_out": 1829, "cost": 0.0786, "calls": 1}
+{"task": "write make_figures.py", "model": "gpt-6-astra", "tokens_in": 9239, "tokens_out": 9311, "cost": 0.3255, "calls": 1}
+{"task": "write poster.json", "model": "gpt-6-astra", "tokens_in": 21915, "tokens_out": 2975, "cost": 0.1988, "calls": 1}
+{"task": "write slides.json", "model": "gpt-6-astra", "tokens_in": 22249, "tokens_out": 5192, "cost": 0.267, "calls": 1}
+{"task": "write main.tex", "model": "gpt-6-astra", "tokens_in": 23018, "tokens_out": 11178, "cost": 0.4504, "calls": 1}
+{"task": "fact-check paper, slides and poster", "model": "gpt-6-astra", "tokens_in": 36265, "tokens_out": 1796, "cost": 0.2352, "calls": 1}

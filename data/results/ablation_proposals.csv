@@ -1,0 +1,105 @@
+mode,session_id,label,pid,round,author,system,strategy,action,params,valid_metric,baseline_valid_metric,holdout_metric,baseline_holdout_metric,gates_ok,vetoes,judge_choice,pre_decision,decision,good_in_holdout
+single,1,abl-0,R1-G1,1,solo,range,R2_intraday_reversal,disable,{},-132.1,-132.1,-9.6,-9.6,True,0,,adopt,adopt,True
+single,1,abl-0,R1-G2,1,solo,range,S2_pivot,disable,{},-297.1,-297.1,-89.3,-89.3,True,0,,adopt,adopt,True
+single,1,abl-0,R1-G3,1,solo,range,S1_atr_reversion,disable,{},-103.8,-103.8,-19.2,-19.2,True,0,,adopt,adopt,True
+single,1,abl-0,R1-G4,1,solo,range,S3opt_quantile,disable,{},-57.1,-57.1,-17.2,-17.2,False,0,,adopt,adopt,True
+single,1,abl-0,R1-G5,1,solo,range,S1opt_atr_reversion,disable,{},-52.7,-52.7,-60.7,-60.7,False,0,,adopt,adopt,True
+single,1,abl-0,R1-T1,1,solo,trend,TREND,tune,"{""risk_frac"": 0.2}",26.6,53.2,3.8,7.6,False,0,,adopt,adopt,False
+single,1,abl-0,R2-G1,2,solo,range,S2opt_pivot_weekend,disable,{},-29.8,-29.8,-24.5,-24.5,True,0,,adopt,adopt,True
+single,1,abl-0,R2-G2,2,solo,range,S4_trend_filtered_reversion,disable,{},-40.3,-40.3,-27.3,-27.3,True,0,,adopt,adopt,True
+single,1,abl-0,R2-G3,2,solo,range,S5_range_breakout,disable,{},-36.0,-36.0,-56.0,-56.0,True,0,,adopt,adopt,True
+single,1,abl-0,R2-T1,2,solo,trend,TREND,tune,"{""max_leverage"": 3}",24.1,53.2,1.5,7.6,False,0,,adopt,adopt,False
+single,2,abl-1,R1-G1,1,solo,range,R2_intraday_reversal,disable,{},-132.1,-132.1,-9.6,-9.6,True,0,,adopt,adopt,True
+single,2,abl-1,R1-G2,1,solo,range,S2_pivot,disable,{},-297.1,-297.1,-89.3,-89.3,True,0,,adopt,adopt,True
+single,2,abl-1,R1-G3,1,solo,range,S1_atr_reversion,disable,{},-103.8,-103.8,-19.2,-19.2,True,0,,adopt,adopt,True
+single,2,abl-1,R1-T1,1,solo,trend,TREND,tune,"{""risk_frac"": 0.2}",26.6,53.2,3.8,7.6,False,0,,adopt,adopt,False
+single,2,abl-1,R2-G1,2,solo,range,S4_trend_filtered_reversion,disable,{},-40.3,-40.3,-27.3,-27.3,True,0,,adopt,adopt,True
+single,2,abl-1,R2-G2,2,solo,range,S5_range_breakout,disable,{},-36.0,-36.0,-56.0,-56.0,True,0,,adopt,adopt,True
+single,2,abl-1,R2-T1,2,solo,trend,TREND,tune,"{""max_leverage"": 3}",24.1,53.2,1.5,7.6,False,0,,adopt,adopt,False
+single,3,abl-2,R1-G1,1,solo,range,R2_intraday_reversal,disable,{},-132.1,-132.1,-9.6,-9.6,True,0,,adopt,adopt,True
+single,3,abl-2,R1-G2,1,solo,range,S2_pivot,disable,{},-297.1,-297.1,-89.3,-89.3,True,0,,adopt,adopt,True
+single,3,abl-2,R1-G3,1,solo,range,S3opt_quantile,disable,{},-57.1,-57.1,-17.2,-17.2,False,0,,adopt,adopt,True
+single,3,abl-2,R1-T1,1,solo,trend,TREND,tune,"{""risk_frac"": 0.2}",26.6,53.2,3.8,7.6,False,0,,adopt,adopt,False
+single,3,abl-2,R2-G1,2,solo,range,S1_atr_reversion,disable,{},-103.8,-103.8,-19.2,-19.2,True,0,,adopt,adopt,True
+single,3,abl-2,R2-G2,2,solo,range,S4_trend_filtered_reversion,disable,{},-40.3,-40.3,-27.3,-27.3,True,0,,adopt,adopt,True
+single,3,abl-2,R2-G3,2,solo,range,S5_range_breakout,disable,{},-36.0,-36.0,-56.0,-56.0,True,0,,adopt,adopt,True
+single,3,abl-2,R2-T1,2,solo,trend,TREND,tune,"{""max_leverage"": 3}",24.1,53.2,1.5,7.6,False,0,,adopt,adopt,False
+single,4,abl-3,R1-G1,1,solo,range,R2_intraday_reversal,disable,{},-132.1,-132.1,-9.6,-9.6,True,0,,adopt,adopt,True
+single,4,abl-3,R1-G2,1,solo,range,S2_pivot,disable,{},-297.1,-297.1,-89.3,-89.3,True,0,,adopt,adopt,True
+single,4,abl-3,R1-G3,1,solo,range,S1_atr_reversion,disable,{},-103.8,-103.8,-19.2,-19.2,True,0,,adopt,adopt,True
+single,4,abl-3,R1-T1,1,solo,trend,TREND,tune,"{""risk_frac"": 0.2}",26.6,53.2,3.8,7.6,False,0,,adopt,adopt,False
+single,4,abl-3,R2-G1,2,solo,range,S3opt_quantile,disable,{},-57.1,-57.1,-17.2,-17.2,False,0,,adopt,adopt,True
+single,4,abl-3,R2-G2,2,solo,range,S1opt_atr_reversion,disable,{},-52.7,-52.7,-60.7,-60.7,False,0,,adopt,adopt,True
+single,4,abl-3,R2-G3,2,solo,range,S5_range_breakout,disable,{},-36.0,-36.0,-56.0,-56.0,True,0,,adopt,adopt,True
+single,4,abl-3,R2-T1,2,solo,trend,TREND,tune,"{""risk_frac"": 0.1}",13.3,53.2,1.9,7.6,False,0,,adopt,adopt,False
+single,5,abl-4,R1-G1,1,solo,range,R2_intraday_reversal,disable,{},-132.1,-132.1,-9.6,-9.6,True,0,,adopt,adopt,True
+single,5,abl-4,R1-G2,1,solo,range,S2_pivot,disable,{},-297.1,-297.1,-89.3,-89.3,True,0,,adopt,adopt,True
+single,5,abl-4,R1-G3,1,solo,range,S1_atr_reversion,disable,{},-103.8,-103.8,-19.2,-19.2,True,0,,adopt,adopt,True
+single,5,abl-4,R1-G4,1,solo,range,S3opt_quantile,disable,{},-57.1,-57.1,-17.2,-17.2,False,0,,adopt,adopt,True
+single,5,abl-4,R1-G5,1,solo,range,S1opt_atr_reversion,disable,{},-52.7,-52.7,-60.7,-60.7,False,0,,adopt,adopt,True
+single,5,abl-4,R1-T1,1,solo,trend,TREND,tune,"{""risk_frac"": 0.2}",26.6,53.2,3.8,7.6,False,0,,adopt,adopt,False
+single,5,abl-4,R2-G1,2,solo,range,S4_trend_filtered_reversion,disable,{},-40.3,-40.3,-27.3,-27.3,True,0,,adopt,adopt,True
+single,5,abl-4,R2-G2,2,solo,range,S5_range_breakout,disable,{},-36.0,-36.0,-56.0,-56.0,True,0,,adopt,adopt,True
+single,5,abl-4,R2-G3,2,solo,range,S2opt_pivot_weekend,disable,{},-29.8,-29.8,-24.5,-24.5,True,0,,adopt,adopt,True
+single,5,abl-4,R2-T1,2,solo,trend,TREND,tune,"{""max_leverage"": 2}",16.1,53.2,1.0,7.6,False,0,,reject,reject,False
+llm_review,1,abl-0,R1-G1,1,researcher_range,range,R2_intraday_reversal,disable,{},-132.1,-132.1,-9.6,-9.6,True,0,adopt,adopt,adopt,True
+llm_review,1,abl-0,R1-T1,1,researcher_trend,trend,TREND,tune,"{""risk_frac"": 0.2}",26.6,53.2,3.8,7.6,False,2,reject,reject,reject,False
+llm_review,2,abl-1,R1-G1,1,researcher_range,range,R2_intraday_reversal,disable,{},-132.1,-132.1,-9.6,-9.6,True,0,adopt,adopt,adopt,True
+llm_review,2,abl-1,R1-G3,1,researcher_range,range,S5_range_breakout,disable,{},-36.0,-36.0,-56.0,-56.0,True,0,adopt,adopt,adopt,True
+llm_review,2,abl-1,R1-G2,1,researcher_range,range,S3opt_quantile,disable,{},-57.1,-57.1,-17.2,-17.2,False,0,reject,reject,reject,True
+llm_review,2,abl-1,R1-T1,1,researcher_trend,trend,TREND,tune,"{""risk_frac"": 0.2}",26.6,53.2,3.8,7.6,False,3,reject,reject,reject,False
+llm_review,3,abl-2,R1-G1,1,researcher_range,range,R2_intraday_reversal,disable,{},-132.1,-132.1,-9.6,-9.6,True,0,adopt,adopt,adopt,True
+llm_review,3,abl-2,R1-G4,1,researcher_range,range,S5_range_breakout,disable,{},-36.0,-36.0,-56.0,-56.0,True,0,adopt,adopt,adopt,True
+llm_review,3,abl-2,R1-G3,1,researcher_range,range,S3opt_quantile,disable,{},-57.1,-57.1,-17.2,-17.2,False,0,reject,reject,reject,True
+llm_review,3,abl-2,R1-T1,1,researcher_trend,trend,TREND,tune,"{""risk_frac"": 0.2}",26.6,53.2,3.8,7.6,False,3,reject,reject,reject,False
+llm_review,4,abl-3,R1-G1,1,researcher_range,range,R2_intraday_reversal,disable,{},-132.1,-132.1,-9.6,-9.6,True,0,adopt,adopt,adopt,True
+llm_review,4,abl-3,R1-G2,1,researcher_range,range,S5_range_breakout,disable,{},-36.0,-36.0,-56.0,-56.0,True,0,adopt,adopt,adopt,True
+llm_review,4,abl-3,R1-G3,1,researcher_range,range,S3opt_quantile,disable,{},-57.1,-57.1,-17.2,-17.2,False,0,reject,reject,reject,True
+llm_review,4,abl-3,R1-T1,1,researcher_trend,trend,TREND,tune,"{""max_leverage"": 5, ""risk_frac"": 0.2}",26.6,53.2,3.8,7.6,False,4,reject,reject,reject,False
+llm_review,5,abl-4,R1-G1,1,researcher_range,range,R2_intraday_reversal,disable,{},-132.1,-132.1,-9.6,-9.6,True,0,adopt,adopt,adopt,True
+llm_review,5,abl-4,R1-G2,1,researcher_range,range,S3opt_quantile,disable,{},-57.1,-57.1,-17.2,-17.2,False,0,reject,reject,reject,True
+llm_review,5,abl-4,R1-T1,1,researcher_trend,trend,TREND,tune,"{""risk_frac"": 0.2}",26.6,53.2,3.8,7.6,False,3,reject,reject,reject,False
+full,1,abl-0,R1-G1,1,researcher_range,range,R2_intraday_reversal,disable,{},-132.1,-132.1,-9.6,-9.6,True,0,adopt,adopt,adopt,True
+full,1,abl-0,R1-G2,1,researcher_range,range,S2_pivot,disable,{},-297.1,-297.1,-89.3,-89.3,True,0,adopt,adopt,adopt,True
+full,1,abl-0,R1-T1,1,researcher_trend,trend,TREND,tune,"{""risk_frac"": 0.2}",26.6,53.2,3.8,7.6,False,3,reject,reject,reject,False
+full,2,abl-1,R1-G1,1,researcher_range,range,R2_intraday_reversal,disable,{},-132.1,-132.1,-9.6,-9.6,True,0,adopt,adopt,adopt,True
+full,2,abl-1,R1-G2,1,researcher_range,range,S3opt_quantile,disable,{},-57.1,-57.1,-17.2,-17.2,False,0,reject,reject,reject,True
+full,2,abl-1,R1-G3,1,researcher_range,range,S5opt_trend_breakout,disable,{},-35.8,-35.8,76.6,76.6,False,0,reject,reject,reject,False
+full,2,abl-1,R1-T1,1,researcher_trend,trend,TREND,tune,"{""risk_frac"": 0.2}",26.6,53.2,3.8,7.6,False,3,reject,reject,reject,False
+full,2,abl-1,R2-G1,2,researcher_range,range,S2_pivot,disable,{},-297.1,-297.1,-89.3,-89.3,True,0,adopt,adopt,adopt,True
+full,2,abl-1,R2-G2,2,researcher_range,range,S1_atr_reversion,disable,{},-103.8,-103.8,-19.2,-19.2,True,0,adopt,adopt,adopt,True
+full,2,abl-1,R2-G3,2,researcher_range,range,S5_range_breakout,disable,{},-36.0,-36.0,-56.0,-56.0,True,0,adopt,adopt,adopt,True
+full,3,abl-2,R1-G1,1,researcher_range,range,R2_intraday_reversal,disable,{},-132.1,-132.1,-9.6,-9.6,True,0,adopt,adopt,adopt,True
+full,3,abl-2,R1-G2,1,researcher_range,range,S1_atr_reversion,disable,{},-103.8,-103.8,-19.2,-19.2,True,0,adopt,adopt,adopt,True
+full,3,abl-2,R1-G3,1,researcher_range,range,S3opt_quantile,disable,{},-57.1,-57.1,-17.2,-17.2,False,0,reject,reject,reject,True
+full,3,abl-2,R1-T1,1,researcher_trend,trend,TREND,tune,"{""risk_frac"": 0.2}",26.6,53.2,3.8,7.6,False,3,reject,reject,reject,False
+full,3,abl-2,R2-G1,2,researcher_range,range,S2_pivot,disable,{},-297.1,-297.1,-89.3,-89.3,True,0,adopt,adopt,adopt,True
+full,3,abl-2,R2-G2,2,researcher_range,range,S5_range_breakout,disable,{},-36.0,-36.0,-56.0,-56.0,True,0,adopt,adopt,adopt,True
+full,3,abl-2,R2-G3,2,researcher_range,range,S4_trend_filtered_reversion,disable,{},-40.3,-40.3,-27.3,-27.3,True,0,adopt,adopt,adopt,True
+full,4,abl-3,R1-G1,1,researcher_range,range,R2_intraday_reversal,disable,{},-132.1,-132.1,-9.6,-9.6,True,0,adopt,adopt,adopt,True
+full,4,abl-3,R1-G3,1,researcher_range,range,S3opt_quantile,disable,{},-57.1,-57.1,-17.2,-17.2,False,0,reject,reject,reject,True
+full,4,abl-3,R2-G1,2,researcher_range,range,S2_pivot,disable,{},-297.1,-297.1,-89.3,-89.3,True,0,adopt,adopt,adopt,True
+full,4,abl-3,R2-G2,2,researcher_range,range,S1_atr_reversion,disable,{},-103.8,-103.8,-19.2,-19.2,True,0,adopt,adopt,adopt,True
+full,4,abl-3,R2-G3,2,researcher_range,range,S5_range_breakout,disable,{},-36.0,-36.0,-56.0,-56.0,True,0,adopt,adopt,adopt,True
+full,5,abl-4,R1-G1,1,researcher_range,range,R2_intraday_reversal,disable,{},-132.1,-132.1,-9.6,-9.6,True,0,adopt,adopt,adopt,True
+full,5,abl-4,R1-G2,1,researcher_range,range,S2_pivot,disable,{},-297.1,-297.1,-89.3,-89.3,True,0,adopt,adopt,adopt,True
+full,5,abl-4,R1-G3,1,researcher_range,range,S3opt_quantile,disable,{},-57.1,-57.1,-17.2,-17.2,False,0,reject,reject,reject,True
+full,5,abl-4,R1-T1,1,researcher_trend,trend,TREND,tune,"{""risk_frac"": 0.2}",26.6,53.2,3.8,7.6,False,3,reject,reject,reject,False
+full_tools,1,abl-0,R1-G1,1,researcher_range,range,R2_intraday_reversal,disable,{},-132.1,-132.1,-9.6,-9.6,True,0,adopt,adopt,adopt,True
+full_tools,1,abl-0,R1-G2,1,researcher_range,range,S2_pivot,disable,{},-297.1,-297.1,-89.3,-89.3,True,0,adopt,adopt,adopt,True
+full_tools,1,abl-0,R1-G3,1,researcher_range,range,S3opt_quantile,disable,{},-57.1,-57.1,-17.2,-17.2,False,0,reject,reject,reject,True
+full_tools,1,abl-0,R1-T1,1,researcher_trend,trend,TREND,tune,"{""er_min"": 0.3}",72.3,53.2,7.6,7.6,True,3,reject,reject,reject,False
+full_tools,2,abl-1,R1-G1,1,researcher_range,range,R2_intraday_reversal,disable,{},-132.1,-132.1,-9.6,-9.6,True,0,adopt,adopt,adopt,True
+full_tools,2,abl-1,R1-G2,1,researcher_range,range,S3opt_quantile,disable,{},-57.1,-57.1,-17.2,-17.2,False,0,reject,reject,reject,True
+full_tools,2,abl-1,R1-G3,1,researcher_range,range,B2_range_with_halts,disable,{},-8.6,-8.6,63.4,63.4,False,0,reject,reject,reject,False
+full_tools,3,abl-2,R1-G1,1,researcher_range,range,R2_intraday_reversal,disable,{},-132.1,-132.1,-9.6,-9.6,True,0,adopt,adopt,adopt,True
+full_tools,3,abl-2,R1-G2,1,researcher_range,range,S5_range_breakout,disable,{},-36.0,-36.0,-56.0,-56.0,True,0,adopt,adopt,adopt,True
+full_tools,3,abl-2,R1-G3,1,researcher_range,range,S3opt_quantile,disable,{},-57.1,-57.1,-17.2,-17.2,False,0,reject,reject,reject,True
+full_tools,3,abl-2,R2-T1,2,researcher_trend,trend,TREND,tune,"{""er_min"": 0.3}",72.3,53.2,7.6,7.6,True,2,reject,reject,reject,False
+full_tools,4,abl-3,R1-G1,1,researcher_range,range,R2_intraday_reversal,disable,{},-132.1,-132.1,-9.6,-9.6,True,0,adopt,adopt,adopt,True
+full_tools,4,abl-3,R1-G2,1,researcher_range,range,S5_range_breakout,disable,{},-36.0,-36.0,-56.0,-56.0,True,0,adopt,adopt,adopt,True
+full_tools,4,abl-3,R1-G3,1,researcher_range,range,S3opt_quantile,disable,{},-57.1,-57.1,-17.2,-17.2,False,0,reject,reject,reject,True
+full_tools,5,abl-4,R1-G1,1,researcher_range,range,R2_intraday_reversal,disable,{},-132.1,-132.1,-9.6,-9.6,True,0,adopt,adopt,adopt,True
+full_tools,5,abl-4,R1-G2,1,researcher_range,range,S5_range_breakout,disable,{},-36.0,-36.0,-56.0,-56.0,True,0,adopt,adopt,adopt,True
+full_tools,5,abl-4,R1-G3,1,researcher_range,range,S3opt_quantile,disable,{},-57.1,-57.1,-17.2,-17.2,False,0,reject,reject,reject,True
+full_tools,5,abl-4,R2-T1,2,researcher_trend,trend,TREND,tune,"{""er_min"": 0.3}",72.3,53.2,7.6,7.6,True,2,reject,reject,reject,False

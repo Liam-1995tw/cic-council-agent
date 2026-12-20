@@ -1,0 +1,112 @@
+{
+ "rows": [
+  {
+   "group": "Historical multi-vendor council (79 sessions, 2026-10-05 to 2026-12-20)",
+   "item": "claude",
+   "calls": 819,
+   "tokens_in": 1315476,
+   "tokens_out": 366421,
+   "cost_usd": 11.817
+  },
+  {
+   "group": "Historical multi-vendor council (79 sessions, 2026-10-05 to 2026-12-20)",
+   "item": "jev",
+   "calls": 0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0.011
+  },
+  {
+   "group": "Historical multi-vendor council (79 sessions, 2026-10-05 to 2026-12-20)",
+   "item": "openai",
+   "calls": 696,
+   "tokens_in": 3154517,
+   "tokens_out": 585456,
+   "cost_usd": 29.349
+  },
+  {
+   "group": "Historical multi-vendor council (79 sessions, 2026-10-05 to 2026-12-20)",
+   "item": "perplexity",
+   "calls": 336,
+   "tokens_in": 99842,
+   "tokens_out": 87387,
+   "cost_usd": 1.224
+  },
+  {
+   "group": "Ablation, rebuilt council (OpenAI only)",
+   "item": "C full council (5 sessions)",
+   "calls": 143,
+   "tokens_in": 561959,
+   "tokens_out": 96064,
+   "cost_usd": 4.453
+  },
+  {
+   "group": "Ablation, rebuilt council (OpenAI only)",
+   "item": "D full council + tools (5 sessions)",
+   "calls": 126,
+   "tokens_in": 789183,
+   "tokens_out": 79449,
+   "cost_usd": 5.356
+  },
+  {
+   "group": "Ablation, rebuilt council (OpenAI only)",
+   "item": "B LLM review only (5 sessions)",
+   "calls": 112,
+   "tokens_in": 454024,
+   "tokens_out": 72913,
+   "cost_usd": 3.522
+  },
+  {
+   "group": "Ablation, rebuilt council (OpenAI only)",
+   "item": "A single agent (5 sessions)",
+   "calls": 20,
+   "tokens_in": 106660,
+   "tokens_out": 16114,
+   "cost_usd": 1.017
+  },
+  {
+   "group": "Development",
+   "item": "test runs and crashed runs of the rebuilt council (12 sessions)",
+   "calls": 115,
+   "tokens_in": 577928,
+   "tokens_out": 80686,
+   "cost_usd": 4.148
+  },
+  {
+   "group": "Development",
+   "item": "OpenAI-assisted translation, code and document drafting (20 calls)",
+   "calls": 20,
+   "tokens_in": 198778,
+   "tokens_out": 82320,
+   "cost_usd": 3.463
+  }
+ ],
+ "by_group": {
+  "Historical multi-vendor council (79 sessions, 2026-10-05 to 2026-12-20)": {
+   "calls": 1851,
+   "tokens_in": 4569835,
+   "tokens_out": 1039264,
+   "cost_usd": 42.4
+  },
+  "Ablation, rebuilt council (OpenAI only)": {
+   "calls": 401,
+   "tokens_in": 1911826,
+   "tokens_out": 264540,
+   "cost_usd": 14.35
+  },
+  "Development": {
+   "calls": 135,
+   "tokens_in": 776706,
+   "tokens_out": 163006,
+   "cost_usd": 7.61
+  }
+ },
+ "total": {
+  "calls": 2387,
+  "tokens_in": 7258367,
+  "tokens_out": 1466810,
+  "cost_usd": 64.36
+ },
+ "total_cost_usd": 64.36,
+ "note": "Token counts are recorded per call. Costs are tokens multiplied by the project's price table (council/council.yaml), not vendor invoices."
+}

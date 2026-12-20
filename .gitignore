@@ -1,0 +1,15 @@
+# secrets
+.env
+.env.*
+!.env.example
+# local run artefacts (may contain raw model output and error messages)
+data/runs/
+reports/
+*.db
+*.db-journal
+*.log
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

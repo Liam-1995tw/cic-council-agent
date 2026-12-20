@@ -1,0 +1,150 @@
+# ===== BTC Intraday Range Strategy Settings =====
+symbol: BTC-USDT-SWAP          # OKX USDT perpetual contract
+notional: 1000                 # Notional per trade (USD), 1x with no leverage
+backtest_days: 365
+forward_days: 7
+display_tz: America/New_York   # Dashboard display time zone
+
+fees:
+  maker: 0.0002                # Limit fills / take-profit
+  taker: 0.0005                # Stop / breakout / forced exit at close
+  slippage: 0.0002             # Applied only to taker fills
+default_funding_rate: 0.0001   # Default when funding rate data is missing (every 8 hours)
+
+strategies:
+  S1_atr_reversion:
+    enabled: true
+    atr_period: 14
+    band_k: 0.5                # Predicted high/low = open +/- band_k * ATR
+    stop_k: 0.35               # Stop = entry price -/+ stop_k * ATR
+  S2_pivot:
+    enabled: true
+  S3_quantile:
+    enabled: true
+    lookback: 30
+    entry_q: 0.70              # Entry quantile
+    stop_q: 0.95               # Stop quantile
+    tp_q: 0.25                 # Take-profit = opposite-side tp_q quantile
+  S4_trend_filtered_reversion:
+    enabled: true
+    atr_period: 14
+    ema_period: 20
+    band_k: 0.5
+    stop_k: 0.35
+    tp_frac: 0.5               # Take-profit = open + tp_frac * (opposite-side predicted price - open)
+  S5_range_breakout:
+    enabled: true
+    atr_period: 14
+    band_k: 0.5
+    target_k: 1.0              # Take-profit = entry +/- target_k * ATR; stop = open (range midpoint)
+  # ===== Relative High/Low Strategies (Past 30 Days) =====
+  R1_range_swing:               # Multi-day positions
+    enabled: true
+    lookback: 30
+    entry_pct: 0.2             # Go long in the bottom 20% / short in the top 20% of the 30-day range
+    tp_pct: 0.5                # Take-profit = 50% level of the range
+    stop_pct: 0.1              # Stop = 30-day low minus another 10% of the range
+    max_hold: 10               # Hold for at most 10 days
+    allow_short: true
+  R2_intraday_reversal:
+    enabled: true
+    lookback: 30               # m = median daily range over the past 30 days
+    drop_k: 0.3                # Price first falls (rises) by more than 0.3m that day
+    reb_k: 0.1                 # Enter only after a 0.1m rebound (pullback) from the low (high)
+    tp_k: 0.3                  # Take-profit distance: 0.3m
+    sl_k: 0.05                 # Stop = daily low minus another 0.05m
+  R3_support_resistance:
+    enabled: true
+    lookback: 30
+    atr_period: 14
+    pivot_n: 5                 # 1h swing pivots: extrema within 5 bars on each side
+    tol: 0.003                 # Merge pivots within +/-0.3% into one price level
+    min_touch: 2               # At least 2 touches
+    max_dist: 1.5              # Consider only levels within open +/-1.5*ATR
+    min_dist: 0.1
+    buffer_k: 0.05             # Place orders 0.05*ATR ahead of the level
+    stop_k: 0.3                # Stop = support minus 0.3*ATR
+    tp_k: 0.5                  # Take-profit = entry + 0.5*ATR (capped at opposite-side resistance)
+  B1_approx_range:                  # Among 80 sets scanned by range_map.py, positive over the past 7 days, past 30 days, and full year
+    enabled: true
+    lookback: 30               # m = median daily range over the past 30 days
+    k: 0.1                     # Limit entry at open +/- 0.1m
+    tp: 0.2                    # Take-profit: 0.2m
+    sl: 0.5                    # Stop: 0.5m
+  B2_range_with_halts:                # stoprules.py: approximate range + market-regime halts, positive in both training and test periods
+    base: B1_approx_range
+    lookback: 30
+    atr_period: 14
+    k: 0.2                     # Limit entry at open +/- 0.2m
+    tp: 0.2                    # Take-profit: 0.2m
+    sl: 1.0                    # Stop: 1.0m
+    er_max: 0.3                # Halt 1: trend efficiency ratio > 0.3 (trending market), no trades that day
+    max_run_m: 0.5             # Halt 2: no more entries once the day's range reaches 0.5m
+
+  # ===== Risk-Control Portfolio (risk_research.py) =====
+  C1_risk_combo:
+    kind: risk_combo
+    components: [B2_range_with_halts, S5opt_trend_breakout]   # Use B2 in ranging markets, S5 in trending markets (mutually exclusive filters)
+    account: 10000             # Assumed account size (starting equity)
+    risk_pct: 0.5              # Maximum loss per trade: 0.5% of current equity = 1R; order notional = 1R / stop distance %
+    compound: true             # Recalculate 1R from current equity each trade (scale up after profits, down after losses)
+    max_leverage: 1.0          # Maximum order notional per trade = equity * 1
+    one_sl_per_day: true       # Stop trading for the day after one stop-loss
+    dd_half_R: 10              # Account drawdown >= 10R (about 5%): halve positions until a new equity high
+    dd_kill_R: 20              # Drawdown >= 20R (about 10%, roughly the 95th-percentile one-year Monte Carlo maximum drawdown): halt for manual review
+
+  # ===== Adaptive: daily, backtest candidates over the past 30 days, pick the best with positive expectancy, and trade it the next day =====
+  A1_adaptive:
+    kind: adaptive
+    lookback: 30               # Lookback days
+    min_trades: 5              # Require at least 5 trades in the lookback period
+    min_pf: 1.0                # Lookback Profit Factor must be > 1 (positive expectancy)
+    rank_by: pnl               # Select the eligible candidate with the highest total lookback P&L
+    tp_scales: [0.5, 1, 1.5]   # Test 3 take-profit distances per candidate (adjust reward-to-risk ratio)
+    pool: [S1_atr_reversion, S1opt_atr_reversion, S2_pivot, S3_quantile, S3opt_quantile, S4_trend_filtered_reversion,
+           S4opt_trend_reversion, S5_range_breakout, S5opt_trend_breakout, R2_intraday_reversal, R3_support_resistance, R3opt_support_resistance]
+
+  # ===== Optimized Variants (optimize.py selects using training period 2025-10-02~2026-06-01; out-of-sample validation on test period 2026-06-02~10-01) =====
+  S1opt_atr_reversion:
+    base: S1_atr_reversion
+    atr_period: 14
+    band_k: 0.7
+    stop_k: 0.75
+    max_prev_range_atr: 1.5    # Pause if the previous day's range > 1.5*ATR
+  S2opt_pivot_weekend:
+    base: S2_pivot
+    days: weekend              # Trade only on Saturdays and Sundays
+  S3opt_quantile:
+    base: S3_quantile
+    lookback: 30
+    entry_q: 0.6
+    stop_q: 0.99
+    tp_q: 0.25
+    er_max: 0.3                # Trade only in ranging markets (trend efficiency ratio <= 0.3)
+  S4opt_trend_reversion:
+    base: S4_trend_filtered_reversion
+    atr_period: 14
+    ema_period: 20
+    band_k: 0.7
+    stop_k: 0.75
+    tp_frac: 1.0
+    max_prev_range_atr: 1.5
+  S5opt_trend_breakout:
+    base: S5_range_breakout
+    atr_period: 14
+    band_k: 0.5
+    target_k: 2.0
+    er_min: 0.3                # Trade only in trending markets (trend efficiency ratio >= 0.3)
+  R3opt_support_resistance:              # Adaptive candidate only (test period -$98, not tracked separately)
+    enabled: false
+    base: R3_support_resistance
+    lookback: 30
+    atr_period: 14
+    pivot_n: 3
+    tol: 0.003
+    min_touch: 2
+    max_dist: 1.0
+    min_dist: 0.1
+    buffer_k: 0.05
+    stop_k: 0.2
+    tp_k: 0.8

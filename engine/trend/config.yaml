@@ -1,0 +1,43 @@
+# ===== BTC CIC Operations Room: Major Trend Swing System Settings =====
+symbol: BTC-USDT-SWAP          # OKX USDT perpetual (isolated margin)
+history_start: "2020-01-01"
+margin_per_trade: 1000         # Margin per trade (isolated margin, maximum loss = margin)
+target_return_per_trade: 0.25  # Target: average return per trade >= 25%
+display_tz: America/New_York   # Display timezone (New York, automatic DST); trading days still roll over at UTC 00:00
+
+strategy:
+  members:                     # Portfolio members: (breakout lookback days, exit moving average)
+    - [55, 20]
+    - [55, 30]
+    - [70, 20]
+    - [70, 30]
+  side: long                   # Short-side validation failed (training period -11%) -> long only
+  er_period: 20                # Trend efficiency ratio (ER)
+  er_min: 0.25                 # Enter only when ER >= 0.25 (trend quality)
+  atr_period: 20
+  stop_atr: 2.0                # Initial stop = entry price - 2 * ATR
+  risk_frac: 0.40              # Leverage = 0.40 / stop distance -> loss at stop is about 40% of margin, liquidation distance is about 2.5 times stop distance (0 liquidations in backtest; stop orders must be placed on the exchange in advance)
+  max_leverage: 10
+  max_hold_days: 90
+
+costs:
+  fee: 0.0007                  # Round-trip cost (taker fees + slippage), based on notional
+  stop_slippage: 0.003         # Additional stop slippage
+  funding_per_day: 0.0003      # Funding rate (long positions, fraction of notional/day)
+  maintenance_margin: 0.005
+
+risk:
+  max_concurrent_margin: 4000  # At most 4 concurrent trades (1 per member); a 2-trade cap lowers the probability of reaching the target within three months below 50% (failed acceptance criteria)
+  max_entries_per_hour: 2      # At most 2 entries per hour; excess members queue and enter 1 hour later (stop/liquidation exits are unrestricted)
+  kill_drawdown_usd: 5000      # Cumulative drawdown >= $5,000 (about 1.4 times the backtest maximum drawdown of $3,606) -> pause new entries for 90 days
+  kill_drawdown_pause_days: 90
+  kill_consecutive_losses: 4   # 4 consecutive losing signals -> pause for 30 days
+  kill_consecutive_pause_days: 30
+
+validation:
+  split: "2024-01-01"          # Training period before this date, test period from this date onward
+  mc_paths: 20000
+
+
+live_sim:
+  intraday_enabled: false      # Scaled-down 5-minute candle version: disabled (user requested no frequent trading); daily system only (about 3 trades per quarter on average)
